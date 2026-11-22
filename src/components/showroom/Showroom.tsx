@@ -6,6 +6,7 @@ import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
+import { usePerf } from "@/context/PerfContext";
 import { formatPrice, pName } from "@/lib/format";
 import type { CategorySlug, Product } from "@/lib/products";
 import ProductCard from "../ProductCard";
@@ -26,6 +27,7 @@ function hasWebGL() {
 
 export default function Showroom({ products }: { products: Product[] }) {
   const { t, language, isRTL } = useLanguage();
+  const { lite: perfLite } = usePerf();
   const reduce = !!useReducedMotion();
   const [cat, setCat] = useState<CategorySlug | "all">("all");
   const [selected, setSelected] = useState<string | null>(null);
@@ -42,13 +44,13 @@ export default function Showroom({ products }: { products: Product[] }) {
     } catch {}
     if (!hasWebGL()) setMode("lite");
     else if (saved === "3d" || saved === "lite") setMode(saved);
-    else setMode(weak ? "lite" : "3d");
+    else setMode(weak || perfLite ? "lite" : "3d");
     const mq = window.matchMedia("(max-width: 767px)");
     const on = () => setNarrow(mq.matches);
     on();
     mq.addEventListener("change", on);
     return () => mq.removeEventListener("change", on);
-  }, []);
+  }, [perfLite]);
 
   const choose = (m: "3d" | "lite") => {
     setMode(m);

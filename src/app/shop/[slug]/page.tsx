@@ -12,7 +12,14 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const p = await getProduct(slug);
-  return { title: p ? `${p.name_fa} | ${p.name_en} · زیب هزارگی` : "زیب هزارگی" };
+  if (!p) return { title: "زیب هزارگی" };
+  const title = `${p.name_fa} | ${p.name_en} · زیب هزارگی`;
+  return {
+    title,
+    description: `${p.desc_fa} ${p.desc_en}`,
+    alternates: { canonical: `/shop/${p.slug}` },
+    openGraph: { title, description: p.desc_en, type: "website", ...(p.image_url ? { images: [p.image_url] } : {}) },
+  };
 }
 
 export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -22,6 +29,25 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const related = all.filter((x) => x.category === p.category && x.slug !== p.slug).slice(0, 4);
   return (
     <SiteShell>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Product",
+            name: p.name_en,
+            alternateName: p.name_fa,
+            description: p.desc_en,
+            ...(p.image_url ? { image: p.image_url } : {}),
+            offers: {
+              "@type": "Offer",
+              price: p.price_afn,
+              priceCurrency: "AFN",
+              availability: p.in_stock === false ? "https://schema.org/OutOfStock" : "https://schema.org/InStock",
+            },
+          }).replace(/</g, "\\u003c"),
+        }}
+      />
       <section className="pt-28 pb-20 px-4 sm:px-6">
         <ProductView product={p} related={related} />
       </section>

@@ -1,11 +1,14 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
+import { usePerf } from "@/context/PerfContext";
 
 /** Slow drifting gold dust behind the whole site. Off for reduced motion; pauses when the tab is hidden. */
 export default function GoldDust() {
+  const { lite } = usePerf();
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
+    if (lite) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const cv = ref.current!;
     const ctx = cv.getContext("2d")!;
@@ -43,6 +46,7 @@ export default function GoldDust() {
     document.addEventListener("visibilitychange", vis);
     raf = requestAnimationFrame(tick);
     return () => { cancelAnimationFrame(raf); window.removeEventListener("resize", resize); document.removeEventListener("visibilitychange", vis); };
-  }, []);
+  }, [lite]);
+  if (lite) return null;
   return <canvas ref={ref} aria-hidden="true" className="fixed inset-0 w-full h-full pointer-events-none z-[1] opacity-70" />;
 }

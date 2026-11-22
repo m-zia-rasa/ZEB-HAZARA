@@ -13,6 +13,19 @@ export default async function Home() {
   const featured = (await getProducts()).filter((p) => p.featured).slice(0, 4);
   return (
     <SiteShell>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Store",
+            name: "Zeb Hazaragi",
+            alternateName: "زیب هزارگی",
+            slogan: "The Beauty of Hazara Heritage",
+            description: "Hazara cultural clothing and handicrafts (demo shop).",
+          }),
+        }}
+      />
       <Hero />
       <Marquee />
       <Collections />

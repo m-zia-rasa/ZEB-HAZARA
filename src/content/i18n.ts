@@ -29,6 +29,7 @@ export interface Texts {
   room: RoomTexts;
   cart: CartTexts;
   story: StoryTexts;
+  perf: { lite: string; full: string; hint: string };
 }
 
 export interface StoryTexts {
@@ -203,6 +204,7 @@ export const texts: Record<Language, Texts> = {
       teaserBody: "لباس‌ها را روی رگال ببینید، بکشید، بچرخانید و از نزدیک تماشا کنید.",
       teaserCta: "ورود به نمایشگاه",
     },
+    perf: { lite: "حالت سبک", full: "حالت کامل", hint: "برای گوشی‌های ضعیف: جلوه‌ها کم می‌شود" },
     story: {
       eyebrow: "روایت یک پیراهن",
       title: "از نخ تا میراث",
@@ -329,6 +331,7 @@ export const texts: Record<Language, Texts> = {
       teaserBody: "جامې په رگال کې وګورئ، وکاږئ، وګرځوئ او له نږدې یې وګورئ.",
       teaserCta: "نندارتون ته ورننوځئ",
     },
+    perf: { lite: "سپک حالت", full: "بشپړ حالت", hint: "د ضعیفو موبایلونو لپاره: اغېزې کمېږي" },
     story: {
       eyebrow: "د یوې کالي کیسه",
       title: "له تار تر میراثه",
@@ -455,6 +458,7 @@ export const texts: Record<Language, Texts> = {
       teaserBody: "See the garments on a rail. Drag, turn and look closer.",
       teaserCta: "Enter the showroom",
     },
+    perf: { lite: "Lite mode", full: "Full mode", hint: "For weaker phones: fewer effects" },
     story: {
       eyebrow: "THE STORY OF A DRESS",
       title: "From Thread to Heritage",

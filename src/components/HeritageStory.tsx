@@ -3,6 +3,7 @@
 import React, { useRef, useState } from "react";
 import { motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
+import { usePerf } from "@/context/PerfContext";
 import Rosette from "./Rosette";
 import GarmentArt from "./GarmentArt";
 
@@ -11,7 +12,8 @@ const COLORS = ["#c9a227", "#8e1f2f", "#14264f", "#2a8f8a"];
 /** Scroll-driven story: the section stays pinned while four chapters play and the rosette turns. */
 export default function HeritageStory() {
   const { t } = useLanguage();
-  const reduce = !!useReducedMotion();
+  const { lite } = usePerf();
+  const reduce = !!useReducedMotion() || lite;
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
   const [i, setI] = useState(0);
