@@ -52,10 +52,10 @@ export default function Header() {
         scrolled || open ? "bg-bg/85 backdrop-blur-lg border-b border-gold/25" : "bg-transparent border-b border-transparent"
       }`}
     >
-      <div className="max-w-7xl mx-auto h-16 sm:h-20 px-4 sm:px-6 flex items-center justify-between gap-4">
-        <Link href="/" className="flex flex-col leading-tight" aria-label={t.brand}>
+      <div className="max-w-7xl mx-auto h-16 sm:h-20 px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-4">
+        <Link href="/" className="flex flex-col leading-tight shrink-0 whitespace-nowrap" aria-label={t.brand}>
           <span className="text-xl sm:text-2xl font-extrabold gold-text">{t.brand}</span>
-          <span className="latin-display text-[10px] tracking-[0.35em] text-mute">ZEB HAZARAGI</span>
+          <span className="latin-display text-[9px] sm:text-[10px] tracking-[0.25em] sm:tracking-[0.35em] text-mute">ZEB HAZARAGI</span>
         </Link>
 
         <nav className="hidden md:flex items-center gap-8" aria-label="Main">

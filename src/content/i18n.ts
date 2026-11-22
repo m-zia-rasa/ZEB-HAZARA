@@ -28,6 +28,13 @@ export interface Texts {
   shop: ShopTexts;
   room: RoomTexts;
   cart: CartTexts;
+  story: StoryTexts;
+}
+
+export interface StoryTexts {
+  eyebrow: string;
+  title: string;
+  chapters: { t: string; b: string }[];
 }
 
 export interface CartTexts {
@@ -195,6 +202,16 @@ export const texts: Record<Language, Texts> = {
       teaserBody: "لباس‌ها را روی رگال ببینید، بکشید، بچرخانید و از نزدیک تماشا کنید.",
       teaserCta: "ورود به نمایشگاه",
     },
+    story: {
+      eyebrow: "روایت یک پیراهن",
+      title: "از نخ تا میراث",
+      chapters: [
+        { t: "نخ", b: "همه‌چیز از پشم و ابریشم آغاز می‌شود؛ نخی که با دست رشته و رنگ می‌شود." },
+        { t: "نقش", b: "هر لوزی و ستاره در گلدوزی نشانه‌ای دارد؛ نقش‌هایی که مادران به دخترانشان می‌آموزند." },
+        { t: "رنگ", b: "لاجورد آسمان، سرخ انار و زرِ آفتاب؛ رنگ‌هایی که جشن‌ها را می‌سازند." },
+        { t: "دست", b: "هفته‌ها کار دست، تا پیراهنی آماده شود که قصه‌ای از اصالت دارد." },
+      ],
+    },
     cart: {
       title: "سبد خرید",
       empty: "سبد خرید شما خالی است.",
@@ -310,6 +327,16 @@ export const texts: Record<Language, Texts> = {
       teaserBody: "جامې په رگال کې وګورئ، وکاږئ، وګرځوئ او له نږدې یې وګورئ.",
       teaserCta: "نندارتون ته ورننوځئ",
     },
+    story: {
+      eyebrow: "د یوې کالي کیسه",
+      title: "له تار تر میراثه",
+      chapters: [
+        { t: "تار", b: "هر څه له وړۍ او ورېښمو پیلېږي؛ تار چې په لاس رشل کېږي او رنګ کېږي." },
+        { t: "نقش", b: "په ګلدوزۍ کې هر لوزي او ستوری نښه لري؛ نقشونه چې مېندې خپلو لوڼو ته ورښيي." },
+        { t: "رنګ", b: "د اسمان لاجورد، د انار سور او د لمر زر؛ رنګونه چې جشنونه جوړوي." },
+        { t: "لاس", b: "اونۍ د لاس کار، چې کالی جوړ شي او د اصالت کیسه ولري." },
+      ],
+    },
     cart: {
       title: "کڅوړه",
       empty: "ستاسو کڅوړه تشه ده.",
@@ -424,6 +451,16 @@ export const texts: Record<Language, Texts> = {
       teaserTitle: "The 3D showroom",
       teaserBody: "See the garments on a rail. Drag, turn and look closer.",
       teaserCta: "Enter the showroom",
+    },
+    story: {
+      eyebrow: "THE STORY OF A DRESS",
+      title: "From Thread to Heritage",
+      chapters: [
+        { t: "Thread", b: "It all begins with wool and silk, spun and dyed by hand." },
+        { t: "Pattern", b: "Every lozenge and star in the embroidery carries a meaning, taught from mothers to daughters." },
+        { t: "Colour", b: "Lapis sky, pomegranate red and sun gold: the colours that make a celebration." },
+        { t: "Hands", b: "Weeks of handwork until a garment is ready that holds a story of origin." },
+      ],
     },
     cart: {
       title: "Cart",
