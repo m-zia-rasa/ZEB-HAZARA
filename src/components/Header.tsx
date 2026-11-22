@@ -38,6 +38,7 @@ export default function Header() {
 
   const links = [
     { href: "/shop", label: t.shop.nav },
+    { href: "/showroom", label: t.room.nav },
     { href: "/#collections", label: t.nav.collections },
     { href: "/#heritage", label: t.nav.heritage },
     { href: "/#contact", label: t.nav.contact },

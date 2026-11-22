@@ -26,6 +26,26 @@ export interface Texts {
   night: string;
   menu: string;
   shop: ShopTexts;
+  room: RoomTexts;
+}
+
+export interface RoomTexts {
+  nav: string;
+  title: string;
+  sub: string;
+  hintMove: string;
+  hintTurn: string;
+  close: string;
+  details: string;
+  prev: string;
+  next: string;
+  liteNote: string;
+  enable3d: string;
+  disable3d: string;
+  loading: string;
+  teaserTitle: string;
+  teaserBody: string;
+  teaserCta: string;
 }
 
 export interface ShopTexts {
@@ -113,6 +133,24 @@ export const texts: Record<Language, Texts> = {
       featuredTitle: "پیشنهاد ما",
       viewAll: "دیدن همهٔ محصولات",
     },
+    room: {
+      nav: "نمایشگاه",
+      title: "نمایشگاه سه‌بعدی",
+      sub: "لباس‌ها روی رگال آویزان‌اند. رگال را بکشید و روی هر لباس کلیک کنید.",
+      hintMove: "برای حرکت رگال بکشید · برای نزدیک‌شدن کلیک کنید",
+      hintTurn: "برای چرخاندن لباس بکشید",
+      close: "بستن",
+      details: "جزئیات و خرید",
+      prev: "قبلی",
+      next: "بعدی",
+      liteNote: "برای سبک ماندن، نمایش ساده فعال است.",
+      enable3d: "فعال‌سازی سه‌بعدی",
+      disable3d: "نمایش ساده",
+      loading: "در حال آماده‌سازی نمایشگاه…",
+      teaserTitle: "نمایشگاه سه‌بعدی",
+      teaserBody: "لباس‌ها را روی رگال ببینید، بکشید، بچرخانید و از نزدیک تماشا کنید.",
+      teaserCta: "ورود به نمایشگاه",
+    },
   },
   ps: {
     brand: "زیب هزارګي",
@@ -168,6 +206,24 @@ export const texts: Record<Language, Texts> = {
       featuredTitle: "زموږ وړاندیز",
       viewAll: "ټول محصولات وګورئ",
     },
+    room: {
+      nav: "نندارتون",
+      title: "درې‌اړخیز نندارتون",
+      sub: "جامې په رگال کې ځړېدلي دي. رگال وکاږئ او پر هرې جامې کلیک وکړئ.",
+      hintMove: "د رگال د حرکت لپاره وکاږئ · د نږدې کېدو لپاره کلیک وکړئ",
+      hintTurn: "د جامې د ګرځولو لپاره وکاږئ",
+      close: "تړل",
+      details: "جزیات او پېرود",
+      prev: "مخکینی",
+      next: "راتلونکی",
+      liteNote: "د سپکوالي لپاره ساده بڼه فعاله ده.",
+      enable3d: "درې‌اړخیز فعال کړئ",
+      disable3d: "ساده بڼه",
+      loading: "نندارتون برابریږي…",
+      teaserTitle: "درې‌اړخیز نندارتون",
+      teaserBody: "جامې په رگال کې وګورئ، وکاږئ، وګرځوئ او له نږدې یې وګورئ.",
+      teaserCta: "نندارتون ته ورننوځئ",
+    },
   },
   en: {
     brand: "Zeb Hazaragi",
@@ -222,6 +278,24 @@ export const texts: Record<Language, Texts> = {
       related: "You may also like",
       featuredTitle: "Our picks",
       viewAll: "View all products",
+    },
+    room: {
+      nav: "Showroom",
+      title: "3D Showroom",
+      sub: "Garments hang on a rail. Drag the rail and click any garment.",
+      hintMove: "Drag to move the rail · click to come closer",
+      hintTurn: "Drag to turn the garment",
+      close: "Close",
+      details: "Details and buy",
+      prev: "Previous",
+      next: "Next",
+      liteNote: "The simple view is on to keep things light.",
+      enable3d: "Enable 3D",
+      disable3d: "Simple view",
+      loading: "Preparing the showroom…",
+      teaserTitle: "The 3D showroom",
+      teaserBody: "See the garments on a rail. Drag, turn and look closer.",
+      teaserCta: "Enter the showroom",
     },
   },
 };

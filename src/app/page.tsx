@@ -4,6 +4,7 @@ import Hero from "@/components/Hero";
 import Marquee from "@/components/Marquee";
 import Collections from "@/components/Collections";
 import FeaturedProducts from "@/components/FeaturedProducts";
+import ShowroomTeaser from "@/components/ShowroomTeaser";
 import Heritage from "@/components/Heritage";
 import { getProducts } from "@/lib/products";
 
@@ -15,6 +16,7 @@ export default async function Home() {
       <Marquee />
       <Collections />
       <FeaturedProducts products={featured} />
+      <ShowroomTeaser />
       <Heritage />
     </SiteShell>
   );
