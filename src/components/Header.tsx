@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import Link from "next/link";
 import { Menu, Moon, Sun, X } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { languages } from "@/content/i18n";
@@ -36,9 +37,10 @@ export default function Header() {
   }, []);
 
   const links = [
-    { href: "#collections", label: t.nav.collections },
-    { href: "#heritage", label: t.nav.heritage },
-    { href: "#contact", label: t.nav.contact },
+    { href: "/shop", label: t.shop.nav },
+    { href: "/#collections", label: t.nav.collections },
+    { href: "/#heritage", label: t.nav.heritage },
+    { href: "/#contact", label: t.nav.contact },
   ];
 
   return (
@@ -48,17 +50,17 @@ export default function Header() {
       }`}
     >
       <div className="max-w-7xl mx-auto h-16 sm:h-20 px-4 sm:px-6 flex items-center justify-between gap-4">
-        <a href="#top" className="flex flex-col leading-tight" aria-label={t.brand}>
+        <Link href="/" className="flex flex-col leading-tight" aria-label={t.brand}>
           <span className="text-xl sm:text-2xl font-extrabold gold-text">{t.brand}</span>
           <span className="latin-display text-[10px] tracking-[0.35em] text-mute">ZEB HAZARAGI</span>
-        </a>
+        </Link>
 
         <nav className="hidden md:flex items-center gap-8" aria-label="Main">
           {links.map((l) => (
-            <a key={l.href} href={l.href} className="relative text-sm font-semibold text-fg/80 hover:text-gold transition-colors group">
+            <Link key={l.href} href={l.href} className="relative text-sm font-semibold text-fg/80 hover:text-gold transition-colors group">
               {l.label}
               <span className="absolute -bottom-1.5 inset-x-0 h-px bg-gold scale-x-0 group-hover:scale-x-100 transition-transform origin-center" />
-            </a>
+            </Link>
           ))}
         </nav>
 
@@ -99,9 +101,9 @@ export default function Header() {
       {open && (
         <nav className="md:hidden px-4 pb-5 pt-1 flex flex-col" aria-label="Mobile">
           {links.map((l) => (
-            <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="py-3 text-base font-semibold border-b border-line/60 text-fg/90">
+            <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="py-3 text-base font-semibold border-b border-line/60 text-fg/90">
               {l.label}
-            </a>
+            </Link>
           ))}
         </nav>
       )}

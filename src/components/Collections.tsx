@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
 import Rosette from "./Rosette";
@@ -34,6 +35,7 @@ export default function Collections() {
                 whileHover={{ y: -8 }}
                 className={`group relative aspect-[3/4] overflow-hidden rounded-sm bg-gradient-to-br ${c.from} ${c.to} border border-gold/30`}
               >
+                <Link href={`/shop?cat=${c.key}`} aria-label={title} className="absolute inset-0 z-30" />
                 <div className="absolute inset-3 border border-gold/50 pointer-events-none z-10 transition-all duration-500 group-hover:inset-2" />
                 <div className="absolute -inset-[20%] flex items-center justify-center opacity-70 transition-all duration-700 group-hover:opacity-100 group-hover:scale-110 group-hover:rotate-[20deg]" style={{ rotate: `${c.rot}deg` }}>
                   <Rosette className="w-full" spin={false} detail={2} />
@@ -42,7 +44,7 @@ export default function Collections() {
                 <div className="absolute inset-x-0 bottom-0 p-7 z-20">
                   <h3 className="text-2xl font-extrabold text-fg mb-1.5">{title}</h3>
                   <p className="text-sm text-fg/75 leading-relaxed mb-4">{desc}</p>
-                  <span className="inline-block text-xs font-bold tracking-wide text-goldsoft border-b border-goldsoft/50 pb-0.5">{t.explore}</span>
+                  <span className="inline-block text-xs font-bold tracking-wide text-goldsoft border-b border-goldsoft/50 pb-0.5">{t.shop.viewAll}</span>
                 </div>
               </motion.article>
             );

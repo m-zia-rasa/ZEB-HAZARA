@@ -25,6 +25,31 @@ export interface Texts {
   light: string;
   night: string;
   menu: string;
+  shop: ShopTexts;
+}
+
+export interface ShopTexts {
+  nav: string;
+  title: string;
+  sub: string;
+  all: string;
+  search: string;
+  sortLabel: string;
+  sortFeatured: string;
+  sortLow: string;
+  sortHigh: string;
+  count: string; // "{n}"
+  none: string;
+  back: string;
+  currency: string;
+  color: string;
+  size: string;
+  add: string;
+  soonNote: string;
+  sample: string;
+  related: string;
+  featuredTitle: string;
+  viewAll: string;
 }
 
 export const languages: { code: Language; label: string }[] = [
@@ -65,6 +90,29 @@ export const texts: Record<Language, Texts> = {
     light: "حالت روز",
     night: "حالت شب",
     menu: "فهرست",
+    shop: {
+      nav: "فروشگاه",
+      title: "فروشگاه",
+      sub: "لباس و صنایع دستی هزارگی. همهٔ محصولات نمونه‌اند.",
+      all: "همه",
+      search: "جستجو در محصولات",
+      sortLabel: "مرتب‌سازی",
+      sortFeatured: "پیشنهادی",
+      sortLow: "ارزان‌ترین",
+      sortHigh: "گران‌ترین",
+      count: "{n} محصول",
+      none: "محصولی پیدا نشد.",
+      back: "بازگشت به فروشگاه",
+      currency: "افغانی",
+      color: "رنگ",
+      size: "اندازه",
+      add: "افزودن به سبد",
+      soonNote: "سبد خرید و ثبت سفارش در مرحلهٔ بعد فعال می‌شود.",
+      sample: "محصول نمونه",
+      related: "محصولات مشابه",
+      featuredTitle: "پیشنهاد ما",
+      viewAll: "دیدن همهٔ محصولات",
+    },
   },
   ps: {
     brand: "زیب هزارګي",
@@ -97,6 +145,29 @@ export const texts: Record<Language, Texts> = {
     light: "ورځ",
     night: "شپه",
     menu: "مېنو",
+    shop: {
+      nav: "پلورنځی",
+      title: "پلورنځی",
+      sub: "د هزارګي جامې او لاسي صنایع. ټول محصولات نمونه دي.",
+      all: "ټول",
+      search: "په محصولاتو کې لټون",
+      sortLabel: "ترتیب",
+      sortFeatured: "وړاندیز",
+      sortLow: "ارزانه",
+      sortHigh: "ګرانه",
+      count: "{n} محصول",
+      none: "هېڅ محصول ونه موندل شو.",
+      back: "پلورنځي ته ستنېدل",
+      currency: "افغانۍ",
+      color: "رنګ",
+      size: "اندازه",
+      add: "کڅوړې ته اضافه کړئ",
+      soonNote: "د کڅوړې او فرمایش ثبتول به په راتلونکې مرحله کې فعال شي.",
+      sample: "نمونه محصول",
+      related: "ورته محصولات",
+      featuredTitle: "زموږ وړاندیز",
+      viewAll: "ټول محصولات وګورئ",
+    },
   },
   en: {
     brand: "Zeb Hazaragi",
@@ -129,5 +200,28 @@ export const texts: Record<Language, Texts> = {
     light: "Day mode",
     night: "Night mode",
     menu: "Menu",
+    shop: {
+      nav: "Shop",
+      title: "Shop",
+      sub: "Hazaragi clothing and handicrafts. All products are samples.",
+      all: "All",
+      search: "Search products",
+      sortLabel: "Sort",
+      sortFeatured: "Featured",
+      sortLow: "Price: low to high",
+      sortHigh: "Price: high to low",
+      count: "{n} products",
+      none: "No products found.",
+      back: "Back to shop",
+      currency: "AFN",
+      color: "Colour",
+      size: "Size",
+      add: "Add to cart",
+      soonNote: "Cart and checkout arrive in the next stage.",
+      sample: "Sample product",
+      related: "You may also like",
+      featuredTitle: "Our picks",
+      viewAll: "View all products",
+    },
   },
 };

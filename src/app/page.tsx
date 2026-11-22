@@ -1,22 +1,21 @@
 import React from "react";
-import Header from "@/components/Header";
+import SiteShell from "@/components/SiteShell";
 import Hero from "@/components/Hero";
 import Marquee from "@/components/Marquee";
 import Collections from "@/components/Collections";
+import FeaturedProducts from "@/components/FeaturedProducts";
 import Heritage from "@/components/Heritage";
-import Footer from "@/components/Footer";
+import { getProducts } from "@/lib/products";
 
-export default function Home() {
+export default async function Home() {
+  const featured = (await getProducts()).filter((p) => p.featured).slice(0, 4);
   return (
-    <div className="min-h-screen overflow-x-hidden">
-      <Header />
-      <main>
-        <Hero />
-        <Marquee />
-        <Collections />
-        <Heritage />
-      </main>
-      <Footer />
-    </div>
+    <SiteShell>
+      <Hero />
+      <Marquee />
+      <Collections />
+      <FeaturedProducts products={featured} />
+      <Heritage />
+    </SiteShell>
   );
 }

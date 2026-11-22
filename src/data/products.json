@@ -1,0 +1,578 @@
+[
+ {
+  "slug": "women-red-embroidered-dress",
+  "category": "women",
+  "kind": "dress",
+  "name_fa": "پیراهن گلدوزی‌شدهٔ سرخ",
+  "name_ps": "سور ګلدوزي شوی کمیس",
+  "name_en": "Red Embroidered Dress",
+  "desc_fa": "پیراهن بلند با گلدوزی پرنقش روی سینه و آستین، با رنگ‌های میراث هزاره.",
+  "desc_ps": "اوږد کمیس چې په سینه او لستوڼو کې ګلدوزي لري، د هزاره د میراث رنګونو سره.",
+  "desc_en": "A long dress with rich embroidery across the chest and sleeves, in heritage Hazara colours.",
+  "price_afn": 5800,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "colors": [
+   {
+    "fa": "سرخ",
+    "ps": "سور",
+    "en": "Crimson",
+    "hex": "#8e1f2f"
+   },
+   {
+    "fa": "لاجوردی",
+    "ps": "لاجوردي",
+    "en": "Lapis",
+    "hex": "#1d3a7a"
+   },
+   {
+    "fa": "سبز",
+    "ps": "شنه",
+    "en": "Green",
+    "hex": "#1f6b57"
+   }
+  ],
+  "accent": "#8e1f2f",
+  "featured": true,
+  "sort": 1
+ },
+ {
+  "slug": "women-lapis-gold-dress",
+  "category": "women",
+  "kind": "dress",
+  "name_fa": "پیراهن لاجوردی با یقهٔ زرین",
+  "name_ps": "لاجوردي کمیس د زرینې غاړې سره",
+  "name_en": "Lapis Dress with Gold Collar",
+  "desc_fa": "لاجورد عمیق و یقهٔ زرین؛ برای مهمانی و مراسم.",
+  "desc_ps": "ژور لاجوردي رنګ او زرین ګریوان؛ د میلمستیا او مراسمو لپاره.",
+  "desc_en": "Deep lapis blue with a golden collar, made for gatherings and celebrations.",
+  "price_afn": 6400,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "colors": [
+   {
+    "fa": "لاجوردی",
+    "ps": "لاجوردي",
+    "en": "Lapis",
+    "hex": "#1d3a7a"
+   },
+   {
+    "fa": "سیاه",
+    "ps": "تور",
+    "en": "Black",
+    "hex": "#1c1a1f"
+   }
+  ],
+  "accent": "#1d3a7a",
+  "featured": true,
+  "sort": 2
+ },
+ {
+  "slug": "women-patterned-wool-shawl",
+  "category": "women",
+  "kind": "shawl",
+  "name_fa": "چادر پشمی نقش‌دار",
+  "name_ps": "نقش‌دار وړینه څادر",
+  "name_en": "Patterned Wool Shawl",
+  "desc_fa": "چادر نرم و گرم با حاشیهٔ هندسی.",
+  "desc_ps": "نرم او تود څادر د هندسي څنډې سره.",
+  "desc_en": "A soft, warm shawl with a geometric border.",
+  "price_afn": 2900,
+  "sizes": [
+   "One size"
+  ],
+  "colors": [
+   {
+    "fa": "عاجی",
+    "ps": "عاجي",
+    "en": "Ivory",
+    "hex": "#efe6d2"
+   },
+   {
+    "fa": "سرخ",
+    "ps": "سور",
+    "en": "Crimson",
+    "hex": "#8e1f2f"
+   },
+   {
+    "fa": "نیلی",
+    "ps": "نیلي",
+    "en": "Indigo",
+    "hex": "#27315f"
+   }
+  ],
+  "accent": "#c9a227",
+  "featured": false,
+  "sort": 3
+ },
+ {
+  "slug": "women-green-sleeve-dress",
+  "category": "women",
+  "kind": "dress",
+  "name_fa": "پیراهن سبز با آستین نقش‌دار",
+  "name_ps": "شنه کمیس د نقش‌دارو لستوڼو سره",
+  "name_en": "Green Dress with Patterned Sleeves",
+  "desc_fa": "سبز زمردی با آستین‌های گلدوزی‌شده.",
+  "desc_ps": "زمردي شنه رنګ د ګلدوزي شویو لستوڼو سره.",
+  "desc_en": "Emerald green with embroidered sleeves.",
+  "price_afn": 5200,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "colors": [
+   {
+    "fa": "سبز",
+    "ps": "شنه",
+    "en": "Green",
+    "hex": "#1f6b57"
+   },
+   {
+    "fa": "سرخ",
+    "ps": "سور",
+    "en": "Crimson",
+    "hex": "#8e1f2f"
+   }
+  ],
+  "accent": "#1f6b57",
+  "featured": false,
+  "sort": 4
+ },
+ {
+  "slug": "men-white-tunic-set",
+  "category": "men",
+  "kind": "tunic",
+  "name_fa": "پیراهن‌تنبان سفید",
+  "name_ps": "سپین کمیس‌پرتوګ",
+  "name_en": "White Tunic Set",
+  "desc_fa": "ست ساده و راحت با یقهٔ گلدوزی‌شده.",
+  "desc_ps": "ساده او آرامه جوړه د ګلدوزي شوي ګریوان سره.",
+  "desc_en": "A simple, comfortable set with an embroidered collar.",
+  "price_afn": 3600,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "colors": [
+   {
+    "fa": "عاجی",
+    "ps": "عاجي",
+    "en": "Ivory",
+    "hex": "#efe6d2"
+   },
+   {
+    "fa": "سیاه",
+    "ps": "تور",
+    "en": "Black",
+    "hex": "#1c1a1f"
+   }
+  ],
+  "accent": "#efe6d2",
+  "featured": true,
+  "sort": 5
+ },
+ {
+  "slug": "men-indigo-tunic-set",
+  "category": "men",
+  "kind": "tunic",
+  "name_fa": "پیراهن‌تنبان نیلی",
+  "name_ps": "نیلي کمیس‌پرتوګ",
+  "name_en": "Indigo Tunic Set",
+  "desc_fa": "رنگ نیلی عمیق با دوخت منظم.",
+  "desc_ps": "ژور نیلي رنګ د منظم ګنډلو سره.",
+  "desc_en": "Deep indigo with clean stitching.",
+  "price_afn": 3900,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "colors": [
+   {
+    "fa": "نیلی",
+    "ps": "نیلي",
+    "en": "Indigo",
+    "hex": "#27315f"
+   },
+   {
+    "fa": "سیاه",
+    "ps": "تور",
+    "en": "Black",
+    "hex": "#1c1a1f"
+   }
+  ],
+  "accent": "#27315f",
+  "featured": false,
+  "sort": 6
+ },
+ {
+  "slug": "men-patterned-vest",
+  "category": "men",
+  "kind": "vest",
+  "name_fa": "واسکت نقش‌دار",
+  "name_ps": "نقش‌دار واسکټ",
+  "name_en": "Patterned Waistcoat",
+  "desc_fa": "واسکت برای روی پیراهن، با نقش و حاشیهٔ رنگی.",
+  "desc_ps": "د کمیس پر سر واسکټ، د نقش او رنګینې څنډې سره.",
+  "desc_en": "A waistcoat to layer over a tunic, with coloured patterned trim.",
+  "price_afn": 3100,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "colors": [
+   {
+    "fa": "سرخ",
+    "ps": "سور",
+    "en": "Crimson",
+    "hex": "#8e1f2f"
+   },
+   {
+    "fa": "نیلی",
+    "ps": "نیلي",
+    "en": "Indigo",
+    "hex": "#27315f"
+   },
+   {
+    "fa": "قهوه‌ای",
+    "ps": "نصواري",
+    "en": "Brown",
+    "hex": "#6b4a2f"
+   }
+  ],
+  "accent": "#6b4a2f",
+  "featured": false,
+  "sort": 7
+ },
+ {
+  "slug": "men-hazaragi-hat",
+  "category": "men",
+  "kind": "hat",
+  "name_fa": "کلاه هزارگی",
+  "name_ps": "هزارګي خولۍ",
+  "name_en": "Hazaragi Hat",
+  "desc_fa": "کلاه سنتی با گلدوزی دور تاج.",
+  "desc_ps": "دودیزه خولۍ د تاج شاوخوا ګلدوزي سره.",
+  "desc_en": "A traditional hat with embroidery around the crown.",
+  "price_afn": 1200,
+  "sizes": [
+   "One size"
+  ],
+  "colors": [
+   {
+    "fa": "سیاه",
+    "ps": "تور",
+    "en": "Black",
+    "hex": "#1c1a1f"
+   },
+   {
+    "fa": "سرخ",
+    "ps": "سور",
+    "en": "Crimson",
+    "hex": "#8e1f2f"
+   }
+  ],
+  "accent": "#1c1a1f",
+  "featured": false,
+  "sort": 8
+ },
+ {
+  "slug": "kids-floral-dress",
+  "category": "kids",
+  "kind": "dress",
+  "name_fa": "لباس دخترانهٔ گل‌دار",
+  "name_ps": "د انجونو ګلدار جامه",
+  "name_en": "Girls' Floral Dress",
+  "desc_fa": "لباس رنگین و نرم با گل‌های گلدوزی‌شده.",
+  "desc_ps": "رنګینه او نرمه جامه د ګلدوزي شویو ګلانو سره.",
+  "desc_en": "A bright, soft dress with embroidered flowers.",
+  "price_afn": 2400,
+  "sizes": [
+   "2-3",
+   "4-5",
+   "6-7",
+   "8-9"
+  ],
+  "colors": [
+   {
+    "fa": "گلی",
+    "ps": "ګلابي",
+    "en": "Rose",
+    "hex": "#b4476b"
+   },
+   {
+    "fa": "سرخ",
+    "ps": "سور",
+    "en": "Crimson",
+    "hex": "#8e1f2f"
+   },
+   {
+    "fa": "فیروزه‌ای",
+    "ps": "فیروزه‌یي",
+    "en": "Turquoise",
+    "hex": "#2a8f8a"
+   }
+  ],
+  "accent": "#b4476b",
+  "featured": true,
+  "sort": 9
+ },
+ {
+  "slug": "kids-boys-tunic-set",
+  "category": "kids",
+  "kind": "tunic",
+  "name_fa": "پیراهن‌تنبان پسرانه",
+  "name_ps": "د هلکانو کمیس‌پرتوګ",
+  "name_en": "Boys' Tunic Set",
+  "desc_fa": "ست راحت برای روزهای عید و مهمانی.",
+  "desc_ps": "د اختر او میلمستیا ورځو لپاره آرامه جوړه.",
+  "desc_en": "A comfortable set for festival days and visits.",
+  "price_afn": 2200,
+  "sizes": [
+   "2-3",
+   "4-5",
+   "6-7",
+   "8-9"
+  ],
+  "colors": [
+   {
+    "fa": "لاجوردی",
+    "ps": "لاجوردي",
+    "en": "Lapis",
+    "hex": "#1d3a7a"
+   },
+   {
+    "fa": "عاجی",
+    "ps": "عاجي",
+    "en": "Ivory",
+    "hex": "#efe6d2"
+   }
+  ],
+  "accent": "#1d3a7a",
+  "featured": false,
+  "sort": 10
+ },
+ {
+  "slug": "kids-embroidered-vest",
+  "category": "kids",
+  "kind": "vest",
+  "name_fa": "واسکت طفلانهٔ گلدوزی",
+  "name_ps": "د ماشومانو ګلدوزي واسکټ",
+  "name_en": "Children's Embroidered Waistcoat",
+  "desc_fa": "واسکت کوچک با نقش‌های رنگی.",
+  "desc_ps": "وړوکی واسکټ د رنګینو نقشونو سره.",
+  "desc_en": "A small waistcoat with colourful patterns.",
+  "price_afn": 1800,
+  "sizes": [
+   "2-3",
+   "4-5",
+   "6-7",
+   "8-9"
+  ],
+  "colors": [
+   {
+    "fa": "سرخ",
+    "ps": "سور",
+    "en": "Crimson",
+    "hex": "#8e1f2f"
+   },
+   {
+    "fa": "سبز",
+    "ps": "شنه",
+    "en": "Green",
+    "hex": "#1f6b57"
+   }
+  ],
+  "accent": "#8e1f2f",
+  "featured": false,
+  "sort": 11
+ },
+ {
+  "slug": "kids-embroidered-hat",
+  "category": "kids",
+  "kind": "hat",
+  "name_fa": "کلاه کودکانه",
+  "name_ps": "د ماشومانو خولۍ",
+  "name_en": "Children's Hat",
+  "desc_fa": "کلاه کوچک گلدوزی‌شده.",
+  "desc_ps": "وړوکې ګلدوزي شوې خولۍ.",
+  "desc_en": "A small embroidered hat.",
+  "price_afn": 700,
+  "sizes": [
+   "One size"
+  ],
+  "colors": [
+   {
+    "fa": "گلی",
+    "ps": "ګلابي",
+    "en": "Rose",
+    "hex": "#b4476b"
+   },
+   {
+    "fa": "لاجوردی",
+    "ps": "لاجوردي",
+    "en": "Lapis",
+    "hex": "#1d3a7a"
+   }
+  ],
+  "accent": "#b4476b",
+  "featured": false,
+  "sort": 12
+ },
+ {
+  "slug": "crafts-handwoven-rug",
+  "category": "crafts",
+  "kind": "rug",
+  "name_fa": "قالینچهٔ دست‌باف",
+  "name_ps": "لاسي غالۍ",
+  "name_en": "Handwoven Small Rug",
+  "desc_fa": "قالینچهٔ کوچک با نقش هندسی؛ مناسب دیوار یا کف.",
+  "desc_ps": "وړوکې غالۍ د هندسي نقش سره؛ د دېوال یا فرش لپاره.",
+  "desc_en": "A small rug with a geometric pattern, for wall or floor.",
+  "price_afn": 7800,
+  "sizes": [
+   "60×90 cm",
+   "90×140 cm"
+  ],
+  "colors": [
+   {
+    "fa": "سرخ",
+    "ps": "سور",
+    "en": "Crimson",
+    "hex": "#8e1f2f"
+   },
+   {
+    "fa": "لاجوردی",
+    "ps": "لاجوردي",
+    "en": "Lapis",
+    "hex": "#1d3a7a"
+   },
+   {
+    "fa": "عاجی",
+    "ps": "عاجي",
+    "en": "Ivory",
+    "hex": "#efe6d2"
+   }
+  ],
+  "accent": "#8e1f2f",
+  "featured": true,
+  "sort": 13
+ },
+ {
+  "slug": "crafts-turquoise-necklace",
+  "category": "crafts",
+  "kind": "necklace",
+  "name_fa": "گردن‌بند فیروزه",
+  "name_ps": "فیروزه‌یي غاړ‌وړ",
+  "name_en": "Turquoise Necklace",
+  "desc_fa": "گردن‌بند فلزی با سنگ فیروزه، ساخت دست.",
+  "desc_ps": "فلزي غاړ‌وړ د فیروزې ډبرې سره، لاسي جوړ.",
+  "desc_en": "A metal necklace set with turquoise stone, handmade.",
+  "price_afn": 3400,
+  "sizes": [
+   "One size"
+  ],
+  "colors": [
+   {
+    "fa": "فیروزه‌ای",
+    "ps": "فیروزه‌یي",
+    "en": "Turquoise",
+    "hex": "#2a8f8a"
+   },
+   {
+    "fa": "زرین",
+    "ps": "زرین",
+    "en": "Gold",
+    "hex": "#c9a227"
+   }
+  ],
+  "accent": "#2a8f8a",
+  "featured": false,
+  "sort": 14
+ },
+ {
+  "slug": "crafts-embroidered-cushion",
+  "category": "crafts",
+  "kind": "cushion",
+  "name_fa": "کوسن گلدوزی‌شده",
+  "name_ps": "ګلدوزي شوی بالښت",
+  "name_en": "Embroidered Cushion",
+  "desc_fa": "روکش کوسن با نقش‌های رنگی برای خانه.",
+  "desc_ps": "د بالښت پوښ د رنګینو نقشونو سره د کور لپاره.",
+  "desc_en": "A cushion cover with colourful embroidery for the home.",
+  "price_afn": 1600,
+  "sizes": [
+   "40×40 cm"
+  ],
+  "colors": [
+   {
+    "fa": "سرخ",
+    "ps": "سور",
+    "en": "Crimson",
+    "hex": "#8e1f2f"
+   },
+   {
+    "fa": "سبز",
+    "ps": "شنه",
+    "en": "Green",
+    "hex": "#1f6b57"
+   },
+   {
+    "fa": "عاجی",
+    "ps": "عاجي",
+    "en": "Ivory",
+    "hex": "#efe6d2"
+   }
+  ],
+  "accent": "#c9a227",
+  "featured": false,
+  "sort": 15
+ },
+ {
+  "slug": "crafts-embroidery-frame",
+  "category": "crafts",
+  "kind": "frame",
+  "name_fa": "قاب گلدوزی دیواری",
+  "name_ps": "د دېوال ګلدوزي چوکاټ",
+  "name_en": "Embroidered Wall Frame",
+  "desc_fa": "نقش گلدوزی‌شده در قاب چوبی برای دیوار.",
+  "desc_ps": "ګلدوزي شوی نقش په لرګیني چوکاټ کې د دېوال لپاره.",
+  "desc_en": "An embroidered motif in a wooden frame for the wall.",
+  "price_afn": 2100,
+  "sizes": [
+   "30×30 cm"
+  ],
+  "colors": [
+   {
+    "fa": "لاجوردی",
+    "ps": "لاجوردي",
+    "en": "Lapis",
+    "hex": "#1d3a7a"
+   },
+   {
+    "fa": "زرین",
+    "ps": "زرین",
+    "en": "Gold",
+    "hex": "#c9a227"
+   }
+  ],
+  "accent": "#1d3a7a",
+  "featured": false,
+  "sort": 16
+ }
+]
