@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Night (default): lapis. Day: ivory. Colors are RGB channels, used through tailwind.config.js */
+:root {
+  --bg: 11 22 51;
+  --bg2: 20 38 79;
+  --card: 18 33 74;
+  --fg: 241 233 214;
+  --mute: 167 176 204;
+  --line: 42 59 107;
+  --gold: 201 162 39;
+  --goldsoft: 230 207 134;
+  --crimson: 142 31 47;
+  --turq: 42 143 138;
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --bg: 246 240 228;
+  --bg2: 255 250 240;
+  --card: 255 250 240;
+  --fg: 28 26 23;
+  --mute: 107 99 84;
+  --line: 217 206 182;
+  --gold: 160 124 20;
+  --goldsoft: 201 162 39;
+  --crimson: 142 31 47;
+  --turq: 32 120 116;
+  color-scheme: light;
+}
+
+html { scroll-behavior: smooth; overflow-x: clip; }
+body {
+  overflow-x: clip;
+  background: rgb(var(--bg));
+  color: rgb(var(--fg));
+  font-family: var(--font-body), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+:lang(en) .latin-display, .latin-display { font-family: var(--font-display), Georgia, serif; }
+::selection { background: rgb(var(--gold) / 0.35); }
+:focus-visible { outline: 2px solid rgb(var(--turq)); outline-offset: 3px; }
+
+.gold-text {
+  background: linear-gradient(100deg, rgb(var(--gold)) 0%, rgb(var(--goldsoft)) 30%, rgb(var(--gold)) 55%, rgb(var(--goldsoft)) 80%, rgb(var(--gold)) 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gold-shimmer 6s linear infinite;
+}
+@keyframes gold-shimmer { from { background-position: 0% 50%; } to { background-position: 220% 50%; } }
+
+@keyframes spin-cw { to { transform: rotate(360deg); } }
+@keyframes spin-ccw { to { transform: rotate(-360deg); } }
+.spin-cw { animation: spin-cw 120s linear infinite; }
+.spin-ccw { animation: spin-ccw 90s linear infinite; }
+
+@keyframes drift { 0%,100% { transform: translateY(0); opacity: .25; } 50% { transform: translateY(-26px); opacity: .9; } }
+.drift { animation: drift var(--d, 7s) ease-in-out infinite; animation-delay: var(--delay, 0s); }
+
+@keyframes ticker { to { transform: translateX(-50%); } }
+.ticker { animation: ticker 40s linear infinite; }
+[dir="rtl"] .ticker { animation-direction: reverse; }
+
+@media (prefers-reduced-motion: reduce) {
+  .spin-cw, .spin-ccw, .drift, .ticker, .gold-text { animation: none; }
+  html { scroll-behavior: auto; }
+}
