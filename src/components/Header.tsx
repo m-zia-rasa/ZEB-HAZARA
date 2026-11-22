@@ -2,7 +2,8 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { Menu, Moon, Sun, X } from "lucide-react";
+import { Menu, Moon, ShoppingBag, Sun, X } from "lucide-react";
+import { useCart } from "@/context/CartContext";
 import { useLanguage } from "@/context/LanguageContext";
 import { languages } from "@/content/i18n";
 
@@ -26,6 +27,7 @@ function useTheme() {
 export default function Header() {
   const { t, language, setLanguage } = useLanguage();
   const { theme, toggle } = useTheme();
+  const { count, setOpen: openCart } = useCart();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -87,6 +89,18 @@ export default function Header() {
             className="w-9 h-9 rounded-full border border-line flex items-center justify-center text-gold hover:bg-gold/10 transition-colors"
           >
             {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
+          </button>
+          <button
+            onClick={() => openCart(true)}
+            aria-label={t.cart.open}
+            className="relative w-9 h-9 rounded-full border border-line flex items-center justify-center text-gold hover:bg-gold/10 transition-colors"
+          >
+            <ShoppingBag size={16} />
+            {count > 0 && (
+              <span className="absolute -top-1.5 -end-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-crimson text-white text-[10px] font-bold flex items-center justify-center tabular-nums">
+                {count}
+              </span>
+            )}
           </button>
           <button
             onClick={() => setOpen((v) => !v)}

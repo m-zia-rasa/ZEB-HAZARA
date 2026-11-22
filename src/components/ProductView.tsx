@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, ShoppingBag } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { formatPrice, pDesc, pName } from "@/lib/format";
+import { useCart } from "@/context/CartContext";
 import type { Product } from "@/lib/products";
 import GarmentArt from "./GarmentArt";
 import Rosette from "./Rosette";
@@ -15,6 +16,7 @@ export default function ProductView({ product: p, related }: { product: Product;
   const { t, language, isRTL } = useLanguage();
   const [color, setColor] = useState(0);
   const [size, setSize] = useState(0);
+  const { add } = useCart();
   const Back = isRTL ? ArrowRight : ArrowLeft;
   const hue = p.colors[color]?.hex ?? p.accent;
   const cname = (c: Product["colors"][number]) => c[language];
@@ -84,10 +86,13 @@ export default function ProductView({ product: p, related }: { product: Product;
             ))}
           </div>
 
-          <button disabled className="inline-flex items-center gap-2 px-8 py-3.5 rounded-sm bg-crimson/80 text-white font-bold text-sm opacity-70 cursor-not-allowed">
+          <button
+            onClick={() => add(p, p.colors[color], p.sizes[size])}
+            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-sm bg-crimson text-white font-bold text-sm hover:brightness-125 active:scale-95 transition-all shadow-[0_0_30px_-8px_rgb(var(--crimson))]"
+          >
             <ShoppingBag size={16} /> {t.shop.add}
           </button>
-          <p className="text-xs text-mute mt-3">{t.shop.soonNote}</p>
+          <p className="text-xs text-mute mt-3">{t.cart.demoNote}</p>
         </div>
       </div>
 

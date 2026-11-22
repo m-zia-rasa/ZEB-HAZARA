@@ -27,6 +27,50 @@ export interface Texts {
   menu: string;
   shop: ShopTexts;
   room: RoomTexts;
+  cart: CartTexts;
+}
+
+export interface CartTexts {
+  title: string;
+  empty: string;
+  emptyCta: string;
+  added: string;
+  remove: string;
+  qty: string;
+  subtotal: string;
+  shipping: string;
+  shippingFree: string;
+  total: string;
+  checkout: string;
+  continue: string;
+  open: string;
+  close: string;
+  checkoutTitle: string;
+  summary: string;
+  name: string;
+  phone: string;
+  city: string;
+  address: string;
+  note: string;
+  optional: string;
+  payment: string;
+  cod: string;
+  place: string;
+  placing: string;
+  demoNote: string;
+  errName: string;
+  errPhone: string;
+  errCity: string;
+  errAddress: string;
+  errServer: string;
+  successTitle: string;
+  successBody: string;
+  codeLabel: string;
+  successDemo: string;
+  notSaved: string;
+  items: string;
+  back: string;
+  noOrder: string;
 }
 
 export interface RoomTexts {
@@ -151,6 +195,48 @@ export const texts: Record<Language, Texts> = {
       teaserBody: "لباس‌ها را روی رگال ببینید، بکشید، بچرخانید و از نزدیک تماشا کنید.",
       teaserCta: "ورود به نمایشگاه",
     },
+    cart: {
+      title: "سبد خرید",
+      empty: "سبد خرید شما خالی است.",
+      emptyCta: "رفتن به فروشگاه",
+      added: "به سبد اضافه شد",
+      remove: "حذف",
+      qty: "تعداد",
+      subtotal: "جمع محصولات",
+      shipping: "ارسال",
+      shippingFree: "رایگان (نمونه)",
+      total: "جمع کل",
+      checkout: "ثبت سفارش",
+      continue: "ادامهٔ خرید",
+      open: "سبد خرید",
+      close: "بستن",
+      checkoutTitle: "ثبت سفارش",
+      summary: "خلاصهٔ سفارش",
+      name: "نام و نام خانوادگی",
+      phone: "شمارهٔ تماس",
+      city: "شهر",
+      address: "نشانی",
+      note: "توضیحات",
+      optional: "اختیاری",
+      payment: "روش پرداخت",
+      cod: "پرداخت هنگام تحویل (نمونه)",
+      place: "ثبت سفارش نمونه",
+      placing: "در حال ثبت…",
+      demoNote: "این یک فروشگاه نمونه است. سفارش فقط ثبت می‌شود و هیچ پولی دریافت نمی‌شود.",
+      errName: "نام را وارد کنید (حداقل ۲ حرف).",
+      errPhone: "شمارهٔ تماس درست نیست.",
+      errCity: "شهر را وارد کنید.",
+      errAddress: "نشانی را کامل‌تر بنویسید.",
+      errServer: "ثبت سفارش انجام نشد. دوباره تلاش کنید.",
+      successTitle: "سفارش شما ثبت شد",
+      successBody: "سپاس از شما. این سفارش نمونه است و هیچ پولی دریافت نشده است.",
+      codeLabel: "کد سفارش",
+      successDemo: "فروشگاه نمونه",
+      notSaved: "نکته: پایگاه داده در این نسخه وصل نیست و سفارش فقط نمایشی است.",
+      items: "محصولات",
+      back: "بازگشت به فروشگاه",
+      noOrder: "سفارشی برای نمایش نیست.",
+    },
   },
   ps: {
     brand: "زیب هزارګي",
@@ -224,6 +310,48 @@ export const texts: Record<Language, Texts> = {
       teaserBody: "جامې په رگال کې وګورئ، وکاږئ، وګرځوئ او له نږدې یې وګورئ.",
       teaserCta: "نندارتون ته ورننوځئ",
     },
+    cart: {
+      title: "کڅوړه",
+      empty: "ستاسو کڅوړه تشه ده.",
+      emptyCta: "پلورنځي ته لاړ شئ",
+      added: "کڅوړې ته اضافه شو",
+      remove: "لرې کول",
+      qty: "شمېر",
+      subtotal: "د محصولاتو مجموعه",
+      shipping: "لېږد",
+      shippingFree: "وړیا (نمونه)",
+      total: "ټوله مجموعه",
+      checkout: "فرمایش ثبت کړئ",
+      continue: "پېرود ته دوام",
+      open: "کڅوړه",
+      close: "تړل",
+      checkoutTitle: "فرمایش ثبتول",
+      summary: "د فرمایش لنډیز",
+      name: "نوم او تخلص",
+      phone: "د اړیکې شمېره",
+      city: "ښار",
+      address: "پته",
+      note: "تفصیل",
+      optional: "اختیاري",
+      payment: "د تادیې طریقه",
+      cod: "د رسولو پر مهال تادیه (نمونه)",
+      place: "نمونه فرمایش ثبت کړئ",
+      placing: "ثبتېږي…",
+      demoNote: "دا نمونه پلورنځی دی. فرمایش یوازې ثبتېږي او هېڅ پیسې نه اخستل کېږي.",
+      errName: "نوم ولیکئ (لږترلږه ۲ توري).",
+      errPhone: "د اړیکې شمېره سمه نه ده.",
+      errCity: "ښار ولیکئ.",
+      errAddress: "پته بشپړه ولیکئ.",
+      errServer: "فرمایش ثبت نشو. بیا هڅه وکړئ.",
+      successTitle: "ستاسو فرمایش ثبت شو",
+      successBody: "مننه. دا نمونه فرمایش دی او هېڅ پیسې نه دي اخستل شوې.",
+      codeLabel: "د فرمایش کوډ",
+      successDemo: "نمونه پلورنځی",
+      notSaved: "یادښت: په دې بڼه کې ډیټابېس نه دی نښلول شوی او فرمایش یوازې ښودنه ده.",
+      items: "محصولات",
+      back: "پلورنځي ته ستنېدل",
+      noOrder: "د ښودلو لپاره فرمایش نشته.",
+    },
   },
   en: {
     brand: "Zeb Hazaragi",
@@ -296,6 +424,48 @@ export const texts: Record<Language, Texts> = {
       teaserTitle: "The 3D showroom",
       teaserBody: "See the garments on a rail. Drag, turn and look closer.",
       teaserCta: "Enter the showroom",
+    },
+    cart: {
+      title: "Cart",
+      empty: "Your cart is empty.",
+      emptyCta: "Go to the shop",
+      added: "Added to cart",
+      remove: "Remove",
+      qty: "Quantity",
+      subtotal: "Subtotal",
+      shipping: "Shipping",
+      shippingFree: "Free (demo)",
+      total: "Total",
+      checkout: "Place order",
+      continue: "Continue shopping",
+      open: "Cart",
+      close: "Close",
+      checkoutTitle: "Checkout",
+      summary: "Order summary",
+      name: "Full name",
+      phone: "Phone number",
+      city: "City",
+      address: "Address",
+      note: "Notes",
+      optional: "optional",
+      payment: "Payment",
+      cod: "Pay on delivery (demo)",
+      place: "Place demo order",
+      placing: "Placing…",
+      demoNote: "This is a demo shop. The order is only recorded and no money is taken.",
+      errName: "Enter your name (at least 2 letters).",
+      errPhone: "The phone number looks wrong.",
+      errCity: "Enter your city.",
+      errAddress: "Please write the address in more detail.",
+      errServer: "The order could not be placed. Please try again.",
+      successTitle: "Your order is placed",
+      successBody: "Thank you. This is a demo order and no money was taken.",
+      codeLabel: "Order code",
+      successDemo: "Demo shop",
+      notSaved: "Note: the database is not connected in this version, so the order is display only.",
+      items: "Items",
+      back: "Back to shop",
+      noOrder: "There is no order to show.",
     },
   },
 };
