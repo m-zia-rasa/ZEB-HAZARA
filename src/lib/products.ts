@@ -27,6 +27,7 @@ export interface Product {
   image_url?: string | null;
   image_credit?: string | null;
   featured: boolean;
+  in_stock?: boolean;
   sort: number;
 }
 

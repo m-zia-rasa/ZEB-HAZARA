@@ -77,6 +77,7 @@ export async function POST(req: Request) {
     if (
       !p ||
       !c ||
+      p.in_stock === false ||
       typeof l.size !== "string" ||
       !p.sizes.includes(l.size) ||
       !Number.isInteger(qty) ||

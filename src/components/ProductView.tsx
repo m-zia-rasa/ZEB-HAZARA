@@ -88,9 +88,10 @@ export default function ProductView({ product: p, related }: { product: Product;
 
           <button
             onClick={() => add(p, p.colors[color], p.sizes[size])}
-            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-sm bg-crimson text-white font-bold text-sm hover:brightness-125 active:scale-95 transition-all shadow-[0_0_30px_-8px_rgb(var(--crimson))]"
+            disabled={p.in_stock === false}
+            className="disabled:opacity-50 disabled:pointer-events-none inline-flex items-center gap-2 px-8 py-3.5 rounded-sm bg-crimson text-white font-bold text-sm hover:brightness-125 active:scale-95 transition-all shadow-[0_0_30px_-8px_rgb(var(--crimson))]"
           >
-            <ShoppingBag size={16} /> {t.shop.add}
+            <ShoppingBag size={16} /> {p.in_stock === false ? t.cart.soldOut : t.shop.add}
           </button>
           <p className="text-xs text-mute mt-3">{t.cart.demoNote}</p>
         </div>

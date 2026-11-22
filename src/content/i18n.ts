@@ -78,6 +78,7 @@ export interface CartTexts {
   items: string;
   back: string;
   noOrder: string;
+  soldOut: string;
 }
 
 export interface RoomTexts {
@@ -253,6 +254,7 @@ export const texts: Record<Language, Texts> = {
       items: "محصولات",
       back: "بازگشت به فروشگاه",
       noOrder: "سفارشی برای نمایش نیست.",
+      soldOut: "ناموجود",
     },
   },
   ps: {
@@ -378,6 +380,7 @@ export const texts: Record<Language, Texts> = {
       items: "محصولات",
       back: "پلورنځي ته ستنېدل",
       noOrder: "د ښودلو لپاره فرمایش نشته.",
+      soldOut: "نشته",
     },
   },
   en: {
@@ -503,6 +506,7 @@ export const texts: Record<Language, Texts> = {
       items: "Items",
       back: "Back to shop",
       noOrder: "There is no order to show.",
+      soldOut: "Sold out",
     },
   },
 };
