@@ -7,14 +7,16 @@ import { getProducts } from "@/lib/products";
 
 export const metadata: Metadata = { title: "فروشگاه | Shop · زیب هزارگی" };
 
-export default async function ShopPage({ searchParams }: { searchParams: Promise<{ cat?: string }> }) {
-  const [products, sp] = await Promise.all([getProducts(), searchParams]);
+export const revalidate = 300;
+
+export default async function ShopPage() {
+  const products = await getProducts();
   return (
     <SiteShell>
       <section className="pt-32 pb-20 px-4 sm:px-6">
         <div className="max-w-7xl mx-auto">
           <ShopHeading />
-          <ShopClient products={products} initialCat={sp.cat} />
+          <ShopClient products={products} />
         </div>
       </section>
     </SiteShell>

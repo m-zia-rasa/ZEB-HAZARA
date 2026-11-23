@@ -1,13 +1,6 @@
-"use client";
-
 import React from "react";
-import { motion } from "framer-motion";
 
-/** Re-mounts on each navigation: a soft rise and fade between pages. */
+/** Soft rise on each navigation. Pure CSS so the content is visible before JavaScript loads. */
 export default function Template({ children }: { children: React.ReactNode }) {
-  return (
-    <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}>
-      {children}
-    </motion.div>
-  );
+  return <div className="page-enter">{children}</div>;
 }

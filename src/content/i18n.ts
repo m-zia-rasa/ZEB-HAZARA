@@ -27,6 +27,7 @@ export interface Texts {
   menu: string;
   shop: ShopTexts;
   room: RoomTexts;
+  models: ModelsTexts;
   cart: CartTexts;
   story: StoryTexts;
   perf: { lite: string; full: string; hint: string };
@@ -80,6 +81,22 @@ export interface CartTexts {
   back: string;
   noOrder: string;
   soldOut: string;
+}
+
+export interface ModelsTexts {
+  nav: string;
+  title: string;
+  sub: string;
+  onModel: string;
+  angle: string;
+  viewProduct: string;
+  addNow: string;
+  close: string;
+  prev: string;
+  next: string;
+  look: string; // "{n}/{m}"
+  zoom: string;
+  wornBy: string;
 }
 
 export interface RoomTexts {
@@ -185,6 +202,21 @@ export const texts: Record<Language, Texts> = {
       related: "محصولات مشابه",
       featuredTitle: "پیشنهاد ما",
       viewAll: "دیدن همهٔ محصولات",
+    },
+    models: {
+      nav: "مدل‌ها",
+      title: "گالری مدل‌ها",
+      sub: "لباس‌ها را روی مدل ببینید و از همین‌جا محصول را انتخاب کنید.",
+      onModel: "روی مدل",
+      angle: "زاویه",
+      viewProduct: "دیدن محصول",
+      addNow: "افزودن به سبد",
+      close: "بستن",
+      prev: "قبلی",
+      next: "بعدی",
+      look: "طرح",
+      zoom: "بزرگ‌نمایی",
+      wornBy: "پوشیده‌شده روی مدل",
     },
     room: {
       nav: "نمایشگاه",
@@ -313,6 +345,21 @@ export const texts: Record<Language, Texts> = {
       featuredTitle: "زموږ وړاندیز",
       viewAll: "ټول محصولات وګورئ",
     },
+    models: {
+      nav: "ماډلونه",
+      title: "د ماډلونو ګالري",
+      sub: "جامې په ماډل کې وګورئ او له همدې ځایه محصول وټاکئ.",
+      onModel: "په ماډل کې",
+      angle: "زاویه",
+      viewProduct: "محصول وګورئ",
+      addNow: "کراچۍ ته اضافه کړئ",
+      close: "تړل",
+      prev: "مخکنی",
+      next: "بل",
+      look: "ډول",
+      zoom: "لوی کول",
+      wornBy: "په ماډل کې اغوستل شوی",
+    },
     room: {
       nav: "نندارتون",
       title: "درې‌اړخیز نندارتون",
@@ -439,6 +486,21 @@ export const texts: Record<Language, Texts> = {
       related: "You may also like",
       featuredTitle: "Our picks",
       viewAll: "View all products",
+    },
+    models: {
+      nav: "Models",
+      title: "Model gallery",
+      sub: "See the clothes worn by models and pick the product right from here.",
+      onModel: "On model",
+      angle: "Angle",
+      viewProduct: "View product",
+      addNow: "Add to cart",
+      close: "Close",
+      prev: "Previous",
+      next: "Next",
+      look: "Look",
+      zoom: "Zoom",
+      wornBy: "Worn by a model",
     },
     room: {
       nav: "Showroom",

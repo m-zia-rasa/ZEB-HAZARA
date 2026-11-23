@@ -11,6 +11,16 @@ import GarmentArt from "./GarmentArt";
 const toEn = (v: string) =>
   v.replace(/[۰-۹]/g, (d) => String("۰۱۲۳۴۵۶۷۸۹".indexOf(d))).replace(/[٠-٩]/g, (d) => String("٠١٢٣٤٥٦٧٨٩".indexOf(d))).replace(/[\s\-()]/g, "");
 
+function Field({ label, opt, optLabel, error, children }: { label: string; opt?: boolean; optLabel: string; error?: string; children: React.ReactNode }) {
+  return (
+    <label className="block">
+      <span className="text-sm font-bold">{label}{opt && <span className="text-mute font-normal"> ({optLabel})</span>}</span>
+      <div className="mt-1.5">{children}</div>
+      {error && <span className="text-xs text-crimson mt-1 block">{error}</span>}
+    </label>
+  );
+}
+
 export default function CheckoutClient() {
   const { t, language } = useLanguage();
   const { lines, subtotal, clear } = useCart();
@@ -63,25 +73,17 @@ export default function CheckoutClient() {
   }
 
   const inp = "w-full bg-bg2/60 border border-line focus:border-gold outline-none rounded-sm px-4 py-3 text-fg placeholder:text-mute/60 transition-colors";
-  const Field = ({ k, label, opt, children }: { k: string; label: string; opt?: boolean; children: React.ReactNode }) => (
-    <label className="block">
-      <span className="text-sm font-bold">{label}{opt && <span className="text-mute font-normal"> ({t.cart.optional})</span>}</span>
-      <div className="mt-1.5">{children}</div>
-      {err[k] && <span className="text-xs text-crimson mt-1 block">{err[k]}</span>}
-    </label>
-  );
-
   return (
     <section className="pt-32 pb-24 px-4 sm:px-6">
       <div className="max-w-6xl mx-auto">
         <h1 className="text-3xl sm:text-4xl font-extrabold gold-text mb-10">{t.cart.checkoutTitle}</h1>
         <div className="grid lg:grid-cols-[1.2fr_1fr] gap-10 items-start">
           <form onSubmit={submit} noValidate className="space-y-5">
-            <Field k="name" label={t.cart.name}><input className={inp} value={f.name} onChange={set("name")} autoComplete="name" maxLength={80} /></Field>
-            <Field k="phone" label={t.cart.phone}><input className={inp} dir="ltr" inputMode="tel" value={f.phone} onChange={set("phone")} autoComplete="tel" maxLength={30} placeholder="+93 7X XXX XXXX" /></Field>
-            <Field k="city" label={t.cart.city}><input className={inp} value={f.city} onChange={set("city")} autoComplete="address-level2" maxLength={60} /></Field>
-            <Field k="address" label={t.cart.address}><textarea className={inp} rows={3} value={f.address} onChange={set("address")} maxLength={300} /></Field>
-            <Field k="note" label={t.cart.note} opt><textarea className={inp} rows={2} value={f.note} onChange={set("note")} maxLength={300} /></Field>
+            <Field label={t.cart.name} optLabel={t.cart.optional} error={err.name}><input className={inp} value={f.name} onChange={set("name")} autoComplete="name" maxLength={80} /></Field>
+            <Field label={t.cart.phone} optLabel={t.cart.optional} error={err.phone}><input className={inp} dir="ltr" inputMode="tel" value={f.phone} onChange={set("phone")} autoComplete="tel" maxLength={30} placeholder="+93 7X XXX XXXX" /></Field>
+            <Field label={t.cart.city} optLabel={t.cart.optional} error={err.city}><input className={inp} value={f.city} onChange={set("city")} autoComplete="address-level2" maxLength={60} /></Field>
+            <Field label={t.cart.address} optLabel={t.cart.optional} error={err.address}><textarea className={inp} rows={3} value={f.address} onChange={set("address")} maxLength={300} /></Field>
+            <Field label={t.cart.note} optLabel={t.cart.optional} error={err.note} opt><textarea className={inp} rows={2} value={f.note} onChange={set("note")} maxLength={300} /></Field>
             <div className="border border-gold/30 rounded-sm p-4 text-sm">
               <p className="font-bold mb-1">{t.cart.payment}</p>
               <p className="text-mute">{t.cart.cod}</p>

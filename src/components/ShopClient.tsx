@@ -10,15 +10,16 @@ import ProductCard from "./ProductCard";
 type Sort = "featured" | "low" | "high";
 const cats: CategorySlug[] = ["women", "men", "kids", "crafts"];
 
-export default function ShopClient({ products, initialCat }: { products: Product[]; initialCat?: string }) {
+export default function ShopClient({ products }: { products: Product[] }) {
   const { t } = useLanguage();
   const [cat, setCat] = useState<CategorySlug | "all">("all");
   const [q, setQ] = useState("");
   const [sort, setSort] = useState<Sort>("featured");
 
   useEffect(() => {
-    if (initialCat && (cats as string[]).includes(initialCat)) setCat(initialCat as CategorySlug);
-  }, [initialCat]);
+    const c = new URLSearchParams(window.location.search).get("cat");
+    if (c && (cats as string[]).includes(c)) setCat(c as CategorySlug);
+  }, []);
 
   const list = useMemo(() => {
     const needle = q.trim().toLowerCase();

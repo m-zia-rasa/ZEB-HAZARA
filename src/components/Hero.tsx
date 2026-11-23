@@ -41,8 +41,8 @@ export default function Hero() {
   }, [reduce, mx, my]);
 
   const up = (delay: number): Variants => ({
-    hidden: { opacity: 0, y: 28 },
-    show: { opacity: 1, y: 0, transition: { duration: 0.9, delay, ease: EASE } },
+    hidden: { opacity: 0.35, y: 16 },
+    show: { opacity: 1, y: 0, transition: { duration: 0.7, delay: delay * 0.5, ease: EASE } },
   });
 
   return (

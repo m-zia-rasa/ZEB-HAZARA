@@ -6,6 +6,8 @@ import { getProducts } from "@/lib/products";
 
 export const metadata: Metadata = { title: "نمایشگاه سه‌بعدی | 3D Showroom · زیب هزارگی" };
 
+export const revalidate = 300;
+
 export default async function ShowroomPage() {
   const products = await getProducts();
   return (

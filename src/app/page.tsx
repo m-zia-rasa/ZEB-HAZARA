@@ -9,6 +9,8 @@ import HeritageStory from "@/components/HeritageStory";
 import Heritage from "@/components/Heritage";
 import { getProducts } from "@/lib/products";
 
+export const revalidate = 300;
+
 export default async function Home() {
   const featured = (await getProducts()).filter((p) => p.featured).slice(0, 4);
   return (

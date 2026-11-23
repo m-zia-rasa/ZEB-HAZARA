@@ -26,6 +26,10 @@ export interface Product {
   accent: string;
   image_url?: string | null;
   image_credit?: string | null;
+  /** extra angles of the product (besides image_url) */
+  images?: string[] | null;
+  /** photos of the product worn by a model */
+  model_images?: string[] | null;
   featured: boolean;
   in_stock?: boolean;
   sort: number;
@@ -56,4 +60,37 @@ export async function getProducts(): Promise<Product[]> {
 export async function getProduct(slug: string) {
   const all = await getProducts();
   return all.find((p) => p.slug === slug) ?? null;
+}
+
+export interface GalleryItem {
+  src: string;
+  kind: "main" | "angle" | "model";
+}
+
+/** All photos of a product, in display order, without duplicates. */
+export function galleryOf(p: Product): GalleryItem[] {
+  const out: GalleryItem[] = [];
+  const seen = new Set<string>();
+  const push = (src: string | null | undefined, kind: GalleryItem["kind"]) => {
+    if (src && !seen.has(src)) {
+      seen.add(src);
+      out.push({ src, kind });
+    }
+  };
+  push(p.image_url, "main");
+  (p.images ?? []).forEach((s) => push(s, "angle"));
+  (p.model_images ?? []).forEach((s) => push(s, "model"));
+  return out;
+}
+
+export interface ModelLook {
+  src: string;
+  product: Product;
+}
+
+/** Every on-model photo in the catalogue, paired with its product. */
+export function modelLooks(all: Product[]): ModelLook[] {
+  const out: ModelLook[] = [];
+  for (const p of all) for (const src of p.model_images ?? []) out.push({ src, product: p });
+  return out;
 }

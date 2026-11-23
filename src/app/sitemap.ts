@@ -8,6 +8,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${base}/`, priority: 1 },
     { url: `${base}/shop`, priority: 0.9 },
     { url: `${base}/showroom`, priority: 0.7 },
+    { url: `${base}/models`, priority: 0.8 },
+    { url: `${base}/models`, priority: 0.7 },
     ...products.map((p) => ({ url: `${base}/shop/${p.slug}`, priority: 0.8 })),
   ];
 }

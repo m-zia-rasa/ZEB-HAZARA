@@ -14,7 +14,7 @@ const nf = (n: number) => new Intl.NumberFormat("fa-AF").format(n);
 const blank = (): Product => ({
   slug: "", category: "women", kind: "dress", name_fa: "", name_ps: "", name_en: "", desc_fa: "", desc_ps: "", desc_en: "",
   price_afn: 0, sizes: ["S", "M", "L", "XL"], colors: [{ fa: "سرخ", ps: "سور", en: "Crimson", hex: "#8e1f2f" }], accent: "#8e1f2f",
-  image_url: null, image_credit: null, featured: false, in_stock: true, sort: 100,
+  image_url: null, image_credit: null, images: [], model_images: [], featured: false, in_stock: true, sort: 100,
 });
 const slugify = (s: string) => s.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
@@ -127,6 +127,40 @@ function ProductForm({ init, isNew, onClose, onSaved }: { init: Product; isNew: 
     setUp(false);
   }
 
+  async function addPhoto(key: "images" | "model_images", f: File | undefined) {
+    if (!f) return;
+    if (!["image/jpeg", "image/png", "image/webp"].includes(f.type)) return setErr("فقط JPG، PNG یا WebP.");
+    if (f.size > 3 * 1024 * 1024) return setErr("حجم عکس باید کمتر از ۳ مگابایت باشد.");
+    setErr("");
+    setUp(true);
+    try {
+      const url = await uploadImage(f);
+      set(key, [...(p[key] ?? []), url]);
+    } catch {
+      setErr("بارگذاری عکس انجام نشد.");
+    }
+    setUp(false);
+  }
+
+  const photoList = (key: "images" | "model_images", title: string) => (
+    <div className="space-y-2">
+      <p className="text-sm font-bold text-mute">{title}</p>
+      <div className="flex flex-wrap gap-2">
+        {(p[key] ?? []).map((u, i) => (
+          <div key={u + i} className="relative w-16 h-20 border border-gold/30 rounded-sm overflow-hidden">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={u} alt="" className="w-full h-full object-cover" />
+            <button type="button" aria-label="حذف" onClick={() => set(key, (p[key] ?? []).filter((_, j) => j !== i))} className="absolute top-0 end-0 bg-bg/80 text-crimson px-1 text-sm leading-none">×</button>
+          </div>
+        ))}
+        <label className="w-16 h-20 border border-dashed border-gold/50 rounded-sm flex items-center justify-center text-goldsoft cursor-pointer hover:bg-gold/10">
+          <ImagePlus size={18} />
+          <input type="file" accept="image/jpeg,image/png,image/webp" className="hidden" onChange={(e) => { addPhoto(key, e.target.files?.[0]); e.target.value = ""; }} />
+        </label>
+      </div>
+    </div>
+  );
+
   async function save(e: React.FormEvent) {
     e.preventDefault();
     const sz = sizes.split(/[,،]/).map((s) => s.trim()).filter(Boolean);
@@ -142,7 +176,7 @@ function ProductForm({ init, isNew, onClose, onSaved }: { init: Product; isNew: 
     const body = {
       slug, category: p.category, kind: p.kind, name_fa: p.name_fa, name_ps: p.name_ps, name_en: p.name_en,
       desc_fa: p.desc_fa, desc_ps: p.desc_ps, desc_en: p.desc_en, price_afn: Math.round(p.price_afn), sizes: sz, colors: p.colors,
-      accent: p.accent, image_url: p.image_url || null, image_credit: p.image_credit || null, featured: p.featured,
+      accent: p.accent, images: p.images ?? [], model_images: p.model_images ?? [], image_url: p.image_url || null, image_credit: p.image_credit || null, featured: p.featured,
       in_stock: p.in_stock !== false, sort: Math.round(p.sort),
     };
     try {
@@ -185,6 +219,11 @@ function ProductForm({ init, isNew, onClose, onSaved }: { init: Product; isNew: 
             <input className={inputCls} dir="ltr" placeholder="یا نشانی عکس (https://…)" value={p.image_url ?? ""} onChange={(e) => set("image_url", e.target.value || null)} />
             <input className={inputCls} placeholder="منبع / نام عکاس (اختیاری)" value={p.image_credit ?? ""} onChange={(e) => set("image_credit", e.target.value || null)} />
           </div>
+        </div>
+
+        <div className="grid sm:grid-cols-2 gap-4">
+          {photoList("images", "عکس‌های بیشتر (زاویه‌های دیگر)")}
+          {photoList("model_images", "عکس روی مدل (در گالری مدل‌ها نمایش داده می‌شود)")}
         </div>
 
         <div className="grid sm:grid-cols-3 gap-3">

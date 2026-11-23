@@ -38,7 +38,13 @@
   ],
   "accent": "#8e1f2f",
   "featured": true,
-  "sort": 1
+  "sort": 1,
+  "image_url": "/products/women-red-embroidered-dress-main.webp",
+  "images": [],
+  "model_images": [
+   "/products/women-red-embroidered-dress-model.webp"
+  ],
+  "image_credit": null
  },
  {
   "slug": "women-lapis-gold-dress",
@@ -73,7 +79,16 @@
   ],
   "accent": "#1d3a7a",
   "featured": true,
-  "sort": 2
+  "sort": 2,
+  "image_url": "/products/women-lapis-gold-dress-main.webp",
+  "images": [
+   "/products/women-lapis-gold-dress-a1.webp",
+   "/products/women-lapis-gold-dress-a2.webp"
+  ],
+  "model_images": [
+   "/products/women-lapis-gold-dress-model.webp"
+  ],
+  "image_credit": null
  },
  {
   "slug": "women-patterned-wool-shawl",
@@ -111,7 +126,11 @@
   ],
   "accent": "#c9a227",
   "featured": false,
-  "sort": 3
+  "sort": 3,
+  "images": [],
+  "model_images": [],
+  "image_url": null,
+  "image_credit": null
  },
  {
   "slug": "women-green-sleeve-dress",
@@ -146,7 +165,179 @@
   ],
   "accent": "#1f6b57",
   "featured": false,
-  "sort": 4
+  "sort": 4,
+  "image_url": "/products/women-green-sleeve-dress-main.webp",
+  "images": [],
+  "model_images": [
+   "/products/women-green-sleeve-dress-model.webp"
+  ],
+  "image_credit": null
+ },
+ {
+  "slug": "women-black-embroidered-dress",
+  "category": "women",
+  "kind": "dress",
+  "name_fa": "پیراهن مشکی با گلدوزی سفید",
+  "name_ps": "تور کمیس د سپینې ګلدوزۍ سره",
+  "name_en": "Black Dress with White Embroidery",
+  "desc_fa": "پیراهن بلند و دامن‌گشاد مشکی با گلدوزی سفید روی سینه، کمر و آستین‌ها؛ نقش‌های سنتی هزاره.",
+  "desc_ps": "اوږد او پراخ تور کمیس چې په سینه، ملا او لستوڼو کې سپینه ګلدوزي لري؛ د هزاره دودیز انځورونه.",
+  "desc_en": "A long, full black dress with white embroidery on the chest, waist and sleeves; traditional Hazara motifs.",
+  "price_afn": 6200,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "colors": [
+   {
+    "fa": "مشکی",
+    "ps": "تور",
+    "en": "Black",
+    "hex": "#15171c"
+   },
+   {
+    "fa": "لاجوردی",
+    "ps": "لاجوردي",
+    "en": "Lapis",
+    "hex": "#1d3a7a"
+   }
+  ],
+  "accent": "#15171c",
+  "featured": true,
+  "image_url": "/products/women-black-embroidered-dress-main.webp",
+  "images": [
+   "/products/women-black-embroidered-dress-a1.webp"
+  ],
+  "model_images": [
+   "/products/women-black-embroidered-dress-model.webp"
+  ],
+  "image_credit": null,
+  "sort": 5
+ },
+ {
+  "slug": "women-burgundy-lace-dress",
+  "category": "women",
+  "kind": "dress",
+  "name_fa": "پیراهن شرابی با شال",
+  "name_ps": "شرابي کمیس د پتکي سره",
+  "name_en": "Burgundy Dress with Veil",
+  "desc_fa": "پیراهن شرابی با دامن چین‌دار و حاشیهٔ گلدوزی سفید، همراه با روسری نازک هم‌رنگ.",
+  "desc_ps": "شرابي کمیس چې پراخه لمنه او د سپینې ګلدوزۍ پټۍ لري، د همرنګه نرم پتکي سره.",
+  "desc_en": "A burgundy dress with a gathered skirt and white embroidered border, with a matching sheer veil.",
+  "price_afn": 6500,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "colors": [
+   {
+    "fa": "شرابی",
+    "ps": "شرابي",
+    "en": "Burgundy",
+    "hex": "#7a1f35"
+   },
+   {
+    "fa": "سرخ",
+    "ps": "سور",
+    "en": "Crimson",
+    "hex": "#8e1f2f"
+   }
+  ],
+  "accent": "#7a1f35",
+  "featured": false,
+  "image_url": "/products/women-burgundy-lace-dress-main.webp",
+  "images": [],
+  "model_images": [
+   "/products/women-burgundy-lace-dress-main.webp"
+  ],
+  "image_credit": null,
+  "sort": 6
+ },
+ {
+  "slug": "women-purple-silver-dress",
+  "category": "women",
+  "kind": "dress",
+  "name_fa": "پیراهن بنفش با نقش نقره‌ای",
+  "name_ps": "ارغواني کمیس د سپینو انځورونو سره",
+  "name_en": "Purple Dress with Silver Motifs",
+  "desc_fa": "پیراهن بلند بنفش با نقش‌های درخشان نقره‌ای روی بالاتنه و لبهٔ دامن.",
+  "desc_ps": "اوږد ارغواني کمیس چې په پورتني برخه او د لمنې په څنډه کې ځلانده نقره‌یي انځورونه لري.",
+  "desc_en": "A long purple dress with shimmering silver motifs on the bodice and hem.",
+  "price_afn": 7000,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "colors": [
+   {
+    "fa": "بنفش",
+    "ps": "ارغواني",
+    "en": "Purple",
+    "hex": "#4b1f7a"
+   },
+   {
+    "fa": "لاجوردی",
+    "ps": "لاجوردي",
+    "en": "Lapis",
+    "hex": "#1d3a7a"
+   }
+  ],
+  "accent": "#4b1f7a",
+  "featured": true,
+  "image_url": "/products/women-purple-silver-dress-main.webp",
+  "images": [
+   "/products/women-purple-silver-dress-a1.webp"
+  ],
+  "model_images": [
+   "/products/women-purple-silver-dress-main.webp"
+  ],
+  "image_credit": null,
+  "sort": 7
+ },
+ {
+  "slug": "women-indigo-pleated-dress",
+  "category": "women",
+  "kind": "dress",
+  "name_fa": "پیراهن نیلی چین‌دار",
+  "name_ps": "نیلي چین‌دار کمیس",
+  "name_en": "Indigo Pleated Dress",
+  "desc_fa": "پیراهن نیلی با گلدوزی ظریف روی بالاتنه و دامن چین‌دار.",
+  "desc_ps": "نیلي کمیس چې په پورتنۍ برخه کې نازکه ګلدوزي او چین‌دار لمنه لري.",
+  "desc_en": "An indigo dress with fine embroidery on the bodice and a pleated skirt.",
+  "price_afn": 5600,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "colors": [
+   {
+    "fa": "نیلی",
+    "ps": "نیلي",
+    "en": "Indigo",
+    "hex": "#2a3a9a"
+   },
+   {
+    "fa": "مشکی",
+    "ps": "تور",
+    "en": "Black",
+    "hex": "#15171c"
+   }
+  ],
+  "accent": "#2a3a9a",
+  "featured": false,
+  "image_url": "/products/women-indigo-pleated-dress-main.webp",
+  "images": [],
+  "model_images": [],
+  "image_credit": null,
+  "sort": 8
  },
  {
   "slug": "men-white-tunic-set",
@@ -181,7 +372,11 @@
   ],
   "accent": "#efe6d2",
   "featured": true,
-  "sort": 5
+  "sort": 9,
+  "images": [],
+  "model_images": [],
+  "image_url": null,
+  "image_credit": null
  },
  {
   "slug": "men-indigo-tunic-set",
@@ -216,7 +411,11 @@
   ],
   "accent": "#27315f",
   "featured": false,
-  "sort": 6
+  "sort": 10,
+  "images": [],
+  "model_images": [],
+  "image_url": null,
+  "image_credit": null
  },
  {
   "slug": "men-patterned-vest",
@@ -257,7 +456,11 @@
   ],
   "accent": "#6b4a2f",
   "featured": false,
-  "sort": 7
+  "sort": 11,
+  "image_url": "/products/men-patterned-vest-main.webp",
+  "images": [],
+  "model_images": [],
+  "image_credit": null
  },
  {
   "slug": "men-hazaragi-hat",
@@ -289,7 +492,11 @@
   ],
   "accent": "#1c1a1f",
   "featured": false,
-  "sort": 8
+  "sort": 12,
+  "image_url": "/products/men-hazaragi-hat-main.webp",
+  "images": [],
+  "model_images": [],
+  "image_credit": null
  },
  {
   "slug": "kids-floral-dress",
@@ -330,7 +537,11 @@
   ],
   "accent": "#b4476b",
   "featured": true,
-  "sort": 9
+  "sort": 13,
+  "images": [],
+  "model_images": [],
+  "image_url": null,
+  "image_credit": null
  },
  {
   "slug": "kids-boys-tunic-set",
@@ -365,7 +576,11 @@
   ],
   "accent": "#1d3a7a",
   "featured": false,
-  "sort": 10
+  "sort": 14,
+  "images": [],
+  "model_images": [],
+  "image_url": null,
+  "image_credit": null
  },
  {
   "slug": "kids-embroidered-vest",
@@ -400,7 +615,11 @@
   ],
   "accent": "#8e1f2f",
   "featured": false,
-  "sort": 11
+  "sort": 15,
+  "images": [],
+  "model_images": [],
+  "image_url": null,
+  "image_credit": null
  },
  {
   "slug": "kids-embroidered-hat",
@@ -432,7 +651,11 @@
   ],
   "accent": "#b4476b",
   "featured": false,
-  "sort": 12
+  "sort": 16,
+  "images": [],
+  "model_images": [],
+  "image_url": null,
+  "image_credit": null
  },
  {
   "slug": "crafts-handwoven-rug",
@@ -471,7 +694,11 @@
   ],
   "accent": "#8e1f2f",
   "featured": true,
-  "sort": 13
+  "sort": 17,
+  "images": [],
+  "model_images": [],
+  "image_url": null,
+  "image_credit": null
  },
  {
   "slug": "crafts-turquoise-necklace",
@@ -503,7 +730,11 @@
   ],
   "accent": "#2a8f8a",
   "featured": false,
-  "sort": 14
+  "sort": 18,
+  "image_url": "/products/crafts-turquoise-necklace-main.webp",
+  "images": [],
+  "model_images": [],
+  "image_credit": null
  },
  {
   "slug": "crafts-embroidered-cushion",
@@ -541,7 +772,11 @@
   ],
   "accent": "#c9a227",
   "featured": false,
-  "sort": 15
+  "sort": 19,
+  "images": [],
+  "model_images": [],
+  "image_url": null,
+  "image_credit": null
  },
  {
   "slug": "crafts-embroidery-frame",
@@ -573,6 +808,70 @@
   ],
   "accent": "#1d3a7a",
   "featured": false,
-  "sort": 16
+  "sort": 20,
+  "images": [],
+  "model_images": [],
+  "image_url": null,
+  "image_credit": null
+ },
+ {
+  "slug": "crafts-silver-chest-ornament",
+  "category": "crafts",
+  "kind": "necklace",
+  "name_fa": "سینه‌ریز نقره‌ای سنتی",
+  "name_ps": "دودیز نقره‌یي سینه‌ریز",
+  "name_en": "Traditional Silver Chest Ornament",
+  "desc_fa": "زیورآلات سنتی فلزی با آویزهای ریز و سکه‌های کوچک، ساخت دست.",
+  "desc_ps": "دودیز فلزي ګاڼه د وړو ځړیدونکو او کوچنیو سکو سره، لاسي جوړه.",
+  "desc_en": "A traditional metal ornament with fine pendants and small coins, handmade.",
+  "price_afn": 4200,
+  "sizes": [
+   "One size"
+  ],
+  "colors": [
+   {
+    "fa": "نقره‌ای",
+    "ps": "نقره‌یي",
+    "en": "Silver",
+    "hex": "#b8bcc4"
+   }
+  ],
+  "accent": "#8a8f99",
+  "featured": false,
+  "image_url": "/products/crafts-silver-chest-ornament-main.webp",
+  "images": [],
+  "model_images": [],
+  "image_credit": null,
+  "sort": 21
+ },
+ {
+  "slug": "crafts-silver-flower-necklace",
+  "category": "crafts",
+  "kind": "necklace",
+  "name_fa": "گردن‌بند نقره‌ای گل‌دار",
+  "name_ps": "نقره‌یي ګل‌دار غاړ‌وړ",
+  "name_en": "Silver Floral Necklace",
+  "desc_fa": "گردن‌بند نقره‌ای سه‌ردیفه با نقش گل‌های ریز، ساخت دست.",
+  "desc_ps": "درې قطاره نقره‌یي غاړ‌وړ د وړو ګلانو انځورونو سره، لاسي جوړ.",
+  "desc_en": "A three-strand silver necklace with small floral motifs, handmade.",
+  "price_afn": 3000,
+  "sizes": [
+   "One size"
+  ],
+  "colors": [
+   {
+    "fa": "نقره‌ای",
+    "ps": "نقره‌یي",
+    "en": "Silver",
+    "hex": "#b8bcc4"
+   }
+  ],
+  "accent": "#8a8f99",
+  "featured": false,
+  "image_url": "/products/crafts-silver-flower-necklace-main.webp",
+  "images": [],
+  "model_images": [],
+  "image_credit": null,
+  "sort": 22
  }
 ]

@@ -11,6 +11,7 @@ import Rosette from "./Rosette";
 
 export default function ProductCard({ p, index = 0 }: { p: Product; index?: number }) {
   const { t, language } = useLanguage();
+  const alt = (p.model_images ?? []).find((m) => m !== p.image_url) ?? (p.images ?? [])[0] ?? null;
   return (
     <motion.div
       layout
@@ -28,9 +29,14 @@ export default function ProductCard({ p, index = 0 }: { p: Product; index?: numb
             <Rosette className="w-[120%]" spin={false} detail={2} />
           </div>
           {p.image_url ? (
-            // real photo, once the owner adds one
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={p.image_url} alt={pName(p, language)} className="relative w-full h-full object-cover" loading="lazy" />
+            <>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={p.image_url} alt={pName(p, language)} width={450} height={560} loading={index < 4 ? "eager" : "lazy"} decoding="async" className={`relative w-full h-full object-cover transition-all duration-500 ${alt ? "group-hover:opacity-0" : "group-hover:scale-105"}`} />
+              {alt && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={alt} alt="" width={450} height={560} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              )}
+            </>
           ) : (
             <GarmentArt kind={p.kind} color={p.accent} className="relative w-full h-full p-6 transition-transform duration-500 group-hover:scale-105 group-hover:-translate-y-1" />
           )}
