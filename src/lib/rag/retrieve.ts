@@ -12,7 +12,7 @@ export interface Hit {
 }
 
 /** Below this cosine similarity the best document is treated as "not in the sources". Tuned by /api/kb/eval. */
-export const MIN_SIM = 0.62;
+export const MIN_SIM = 0.65;
 
 /**
  * Hybrid retrieval: Gemini embedding + full-text, fused by RRF inside the database.
