@@ -41,7 +41,7 @@ async function* gemini(system: string, turns: Turn[], signal: AbortSignal): Asyn
       generationConfig: { temperature: 0.3, maxOutputTokens: 700, thinkingConfig: { thinkingBudget: 0 } },
     }),
   });
-  if (!res.ok || !res.body) throw new Error(`gemini ${res.status}`);
+  if (!res.ok || !res.body) throw new Error(`gemini ${res.status} ${(await res.text().catch(() => "")).slice(0, 160)}`);
   for await (const d of sseData(res.body)) {
     try {
       const parts = JSON.parse(d)?.candidates?.[0]?.content?.parts ?? [];
@@ -65,7 +65,7 @@ async function* groq(system: string, turns: Turn[], signal: AbortSignal): AsyncG
       messages: [{ role: "system", content: system }, ...turns],
     }),
   });
-  if (!res.ok || !res.body) throw new Error(`groq ${res.status}`);
+  if (!res.ok || !res.body) throw new Error(`groq ${res.status} ${(await res.text().catch(() => "")).slice(0, 160)}`);
   for await (const d of sseData(res.body)) {
     if (d === "[DONE]") break;
     try {
@@ -84,6 +84,7 @@ export async function* streamAnswer(system: string, turns: Turn[], onModel: (m: 
     [GEMINI_MODEL, gemini],
     [`groq:${GROQ_MODEL}`, groq],
   ];
+  const errs: string[] = [];
   let lastErr: unknown;
   for (const [name, run] of providers) {
     let started = false;
@@ -96,10 +97,12 @@ export async function* streamAnswer(system: string, turns: Turn[], onModel: (m: 
         yield t;
       }
       if (started) return;
-      lastErr = new Error(`${name} returned no text`);
+      errs.push(`${name}: no text`);
+      lastErr = new Error(errs.join(" | "));
     } catch (e) {
       if (started) throw e; // already streaming: cannot switch provider mid-answer
-      lastErr = e;
+      errs.push(`${name}: ${e instanceof Error ? e.message : String(e)}`);
+      lastErr = new Error(errs.join(" | "));
     }
   }
   throw lastErr ?? new Error("no provider");

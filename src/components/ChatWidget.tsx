@@ -1,5 +1,6 @@
 "use client";
 
+import { createPortal } from "react-dom";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Bot, MessageCircle, RotateCcw, Send, ThumbsDown, ThumbsUp, X } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
@@ -119,7 +120,8 @@ export default function ChatWidget() {
   const last = msgs[msgs.length - 1];
   const waiting = busy && last?.role === "assistant" && !last.content;
 
-  return (
+  if (typeof document === "undefined") return null;
+  return createPortal(
     <div dir={dir}>
       {!open && (
         <button
@@ -149,10 +151,10 @@ export default function ChatWidget() {
             <button type="button" onClick={() => setOpen(false)} aria-label={t.chat.close} className="w-8 h-8 grid place-items-center rounded-full text-mute hover:text-fg"><X size={17} /></button>
           </header>
 
-          <div ref={bodyRef} className="flex-1 overflow-y-auto px-4 py-4 space-y-4" aria-live="polite">
-            <div className="max-w-[88%] rounded-sm border border-line bg-bg2/60 px-3.5 py-2.5 text-sm leading-7">{t.chat.hello}</div>
+          <div ref={bodyRef} dir="ltr" className="flex-1 overflow-y-auto px-4 py-4 space-y-4" aria-live="polite">
+            <div dir={dir} className="mr-auto max-w-[88%] rounded-sm border border-line bg-bg2/60 px-3.5 py-2.5 text-sm leading-7">{t.chat.hello}</div>
             {msgs.length === 0 && (
-              <div className="flex flex-wrap gap-2">
+              <div dir={dir} className="flex flex-wrap gap-2">
                 {t.chat.suggestions.map((s) => (
                   <button key={s} type="button" onClick={() => send(s)} className="text-xs font-semibold px-3 py-1.5 rounded-full border border-gold/50 text-goldsoft hover:bg-gold/10 transition-colors text-start">{s}</button>
                 ))}
@@ -164,7 +166,7 @@ export default function ChatWidget() {
                   <div className="max-w-[88%] rounded-sm bg-gold text-bg px-3.5 py-2.5 text-sm leading-7 whitespace-pre-wrap" dir="auto">{m.content}</div>
                 </div>
               ) : (
-                <div key={i} className="max-w-[92%]">
+                <div key={i} className="mr-auto max-w-[92%]" dir={dir}>
                   <div className={`rounded-sm border px-3.5 py-2.5 text-sm leading-7 whitespace-pre-wrap ${m.failed ? "border-crimson/60 bg-crimson/10" : "border-line bg-bg2/60"}`} dir="auto">
                     {m.content || (i === msgs.length - 1 && waiting ? <Dots lite={lite} /> : null)}
                   </div>
@@ -223,7 +225,8 @@ export default function ChatWidget() {
           </form>
         </section>
       )}
-    </div>
+    </div>,
+    document.body
   );
 }
 
