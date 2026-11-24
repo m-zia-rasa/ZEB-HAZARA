@@ -1,13 +1,21 @@
 "use client";
 
 import React, { useState } from "react";
-import { Bot, Database, Search } from "lucide-react";
+import { Bot, Database, FlaskConical, Search } from "lucide-react";
 import { adminFetch } from "@/lib/admin";
 import { inputCls } from "./styles";
 
 interface Hit { id: string; lang: string; title: string; score: number; sim: number }
 
+interface EvalRow { q: string; lang: string; expect: string | null; rank: number; top: string | null; topSim: number }
+interface EvalSummary {
+  inScope: number; outOfScope: number; hitAt1: number; hitAt3: number; hitAt5: number;
+  inScopeSim: { min: number; p10: number; median: number }; outScopeSim: { max: number; median: number };
+  separable: boolean; suggestedThreshold: number; currentThreshold: number; refusedCorrectly: number; answeredCorrectly: number;
+}
+
 export default function ChatbotPanel() {
+  const [ev, setEv] = useState<{ summary: EvalSummary; rows: EvalRow[] } | null>(null);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [q, setQ] = useState("");
@@ -19,6 +27,16 @@ export default function ChatbotPanel() {
     setMsg(null);
     const r = await adminFetch("/api/kb/reindex");
     setMsg(r.ok ? { ok: true, text: `ایندکس ساخته شد: ${r.documents} سند (مدل ${r.model}، ${r.dimensions} بُعد)` } : { ok: false, text: String(r.error ?? "خطا") });
+    setBusy(false);
+  }
+
+  async function runEval() {
+    setBusy(true);
+    setMsg(null);
+    setEv(null);
+    const r = await adminFetch("/api/kb/eval");
+    if (r.ok) setEv({ summary: r.summary as EvalSummary, rows: r.rows as EvalRow[] });
+    else setMsg({ ok: false, text: String(r.error ?? "خطا") });
     setBusy(false);
   }
 
@@ -66,6 +84,37 @@ export default function ChatbotPanel() {
               </li>
             ))}
           </ol>
+        )}
+      </section>
+
+      <section className="border border-gold/30 rounded-sm p-5 bg-bg2/40">
+        <h2 className="font-extrabold mb-1 flex items-center gap-2"><FlaskConical size={18} /> آزمون کیفیت جست‌وجو</h2>
+        <p className="text-sm text-mute mb-4">۴۵ پرسش (۳۵ در موضوع و ۱۰ خارج از موضوع) اجرا می‌شود و آستانهٔ «در منابع نیست» پیشنهاد می‌شود.</p>
+        <button onClick={runEval} disabled={busy} className="px-6 py-2.5 rounded-sm border border-gold/60 text-goldsoft font-bold text-sm disabled:opacity-60">{busy ? "در حال کار…" : "اجرای آزمون"}</button>
+        {ev && (
+          <div className="mt-5 space-y-4 text-sm">
+            <ul className="grid sm:grid-cols-2 gap-x-8 gap-y-1" dir="ltr">
+              <li>hit@1: <b>{ev.summary.hitAt1}/{ev.summary.inScope}</b></li>
+              <li>hit@3: <b>{ev.summary.hitAt3}/{ev.summary.inScope}</b></li>
+              <li>hit@5: <b>{ev.summary.hitAt5}/{ev.summary.inScope}</b></li>
+              <li>in-scope sim: min {ev.summary.inScopeSim.min} · p10 {ev.summary.inScopeSim.p10} · median {ev.summary.inScopeSim.median}</li>
+              <li>out-of-scope sim: max {ev.summary.outScopeSim.max} · median {ev.summary.outScopeSim.median}</li>
+              <li>separable: <b>{String(ev.summary.separable)}</b> · suggested threshold <b>{ev.summary.suggestedThreshold}</b> (now {ev.summary.currentThreshold})</li>
+              <li>with current threshold: answered {ev.summary.answeredCorrectly}/{ev.summary.inScope}, refused {ev.summary.refusedCorrectly}/{ev.summary.outOfScope}</li>
+            </ul>
+            <div className="overflow-x-auto">
+              <table className="w-full text-xs" dir="ltr">
+                <thead><tr className="text-mute text-left"><th className="p-1">question</th><th>expected</th><th>rank</th><th>top</th><th>sim</th></tr></thead>
+                <tbody>
+                  {ev.rows.map((r) => (
+                    <tr key={r.q} className={`border-t border-line/50 ${r.expect ? (r.rank === 0 ? "text-crimson" : "") : "text-turq"}`}>
+                      <td className="p-1" dir="auto">{r.q}</td><td>{r.expect ?? "— (refuse)"}</td><td>{r.expect ? r.rank || "miss" : ""}</td><td>{r.top}</td><td>{r.topSim}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
         )}
       </section>
     </div>
