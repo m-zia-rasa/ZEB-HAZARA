@@ -6,7 +6,10 @@ export interface Turn {
 
 const GEMINI = process.env.GEMINI_BASE_URL ?? "https://generativelanguage.googleapis.com/v1beta";
 const GROQ = process.env.GROQ_BASE_URL ?? "https://api.groq.com/openai/v1";
-export const GEMINI_MODEL = process.env.GEMINI_CHAT_MODEL ?? "gemini-2.5-flash";
+// Google retires model names often; the first one the key can use is kept for later requests.
+export const GEMINI_MODELS = (process.env.GEMINI_CHAT_MODEL ?? "gemini-3.5-flash-lite,gemini-3.8-flash,gemini-3.1-flash-lite,gemini-3.6-flash,gemini-2.5-flash-lite,gemini-2.5-flash").split(",").map((m) => m.trim());
+export const GEMINI_MODEL = GEMINI_MODELS[0];
+let goodModel: string | null = null;
 export const GROQ_MODEL = process.env.GROQ_CHAT_MODEL ?? "llama-3.3-70b-versatile";
 
 /** Reads a server-sent-events body and yields each `data:` payload. */
@@ -31,23 +34,37 @@ async function* sseData(body: ReadableStream<Uint8Array>): AsyncGenerator<string
 async function* gemini(system: string, turns: Turn[], signal: AbortSignal): AsyncGenerator<string> {
   const key = process.env.GEMINI_API_KEY;
   if (!key) throw new Error("no gemini key");
-  const res = await fetch(`${GEMINI}/models/${GEMINI_MODEL}:streamGenerateContent?alt=sse`, {
-    method: "POST",
-    signal,
-    headers: { "x-goog-api-key": key, "Content-Type": "application/json" },
-    body: JSON.stringify({
-      systemInstruction: { parts: [{ text: system }] },
-      contents: turns.map((t) => ({ role: t.role === "user" ? "user" : "model", parts: [{ text: t.content }] })),
-      generationConfig: { temperature: 0.3, maxOutputTokens: 700, thinkingConfig: { thinkingBudget: 0 } },
-    }),
-  });
-  if (!res.ok || !res.body) throw new Error(`gemini ${res.status} ${(await res.text().catch(() => "")).slice(0, 160)}`);
-  for await (const d of sseData(res.body)) {
-    try {
-      const parts = JSON.parse(d)?.candidates?.[0]?.content?.parts ?? [];
-      for (const p of parts) if (p.text) yield p.text as string;
-    } catch {}
+  const order = goodModel ? [goodModel, ...GEMINI_MODELS.filter((m) => m !== goodModel)] : GEMINI_MODELS;
+  const errs: string[] = [];
+  for (const model of order) {
+    const res = await fetch(`${GEMINI}/models/${model}:streamGenerateContent?alt=sse`, {
+      method: "POST",
+      signal,
+      headers: { "x-goog-api-key": key, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: system }] },
+        contents: turns.map((t) => ({ role: t.role === "user" ? "user" : "model", parts: [{ text: t.content }] })),
+        generationConfig: { temperature: 0.3, maxOutputTokens: 1000 },
+      }),
+    });
+    if (!res.ok || !res.body) {
+      errs.push(`${model} ${res.status} ${(await res.text().catch(() => "")).replace(/\s+/g, " ").slice(0, 90)}`);
+      continue; // unknown / retired / out of quota: try the next model
+    }
+    let any = false;
+    for await (const d of sseData(res.body)) {
+      try {
+        const parts = JSON.parse(d)?.candidates?.[0]?.content?.parts ?? [];
+        for (const p of parts) if (p.text && !p.thought) { any = true; goodModel = model; yield p.text as string; }
+      } catch {}
+    }
+    if (any) {
+      goodModel = model;
+      return;
+    }
+    errs.push(`${model}: no text`);
   }
+  throw new Error(`gemini: ${errs.join(" ; ")}`);
 }
 
 async function* groq(system: string, turns: Turn[], signal: AbortSignal): AsyncGenerator<string> {
@@ -81,7 +98,7 @@ async function* groq(system: string, turns: Turn[], signal: AbortSignal): AsyncG
  */
 export async function* streamAnswer(system: string, turns: Turn[], onModel: (m: string) => void, signal: AbortSignal): AsyncGenerator<string> {
   const providers: [string, typeof gemini][] = [
-    [GEMINI_MODEL, gemini],
+    ["gemini", gemini],
     [`groq:${GROQ_MODEL}`, groq],
   ];
   const errs: string[] = [];
@@ -92,7 +109,7 @@ export async function* streamAnswer(system: string, turns: Turn[], onModel: (m: 
       for await (const t of run(system, turns, signal)) {
         if (!started) {
           started = true;
-          onModel(name);
+          onModel(name === "gemini" ? goodModel ?? GEMINI_MODEL : name);
         }
         yield t;
       }

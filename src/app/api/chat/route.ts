@@ -87,7 +87,7 @@ export async function POST(req: Request) {
           }
         }
       } catch (e) {
-        model = `error: ${e instanceof Error ? e.message : String(e)}`.slice(0, 300);
+        model = `error: ${e instanceof Error ? e.message : String(e)}`.slice(0, 900);
         console.error("[chat] answer failed:", model);
         if (!answer) {
           answer = BUSY[lang];
