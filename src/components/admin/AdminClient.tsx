@@ -2,15 +2,16 @@
 
 import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { LogOut, Package, ShoppingBag } from "lucide-react";
+import { Bot, LogOut, Package, ShoppingBag } from "lucide-react";
 import { hasSession, isAdmin, login, logout } from "@/lib/admin";
 import OrdersPanel from "./OrdersPanel";
 import ProductsPanel from "./ProductsPanel";
+import ChatbotPanel from "./ChatbotPanel";
 import { inputCls } from "./styles";
 
 export default function AdminClient() {
   const [state, setState] = useState<"loading" | "out" | "in">("loading");
-  const [tab, setTab] = useState<"orders" | "products">("orders");
+  const [tab, setTab] = useState<"orders" | "products" | "chatbot">("orders");
   const [email, setEmail] = useState("");
   const [pw, setPw] = useState("");
   const [err, setErr] = useState("");
@@ -74,7 +75,7 @@ export default function AdminClient() {
         <div className="max-w-6xl mx-auto px-4 h-14 flex items-center gap-3">
           <span className="font-extrabold gold-text">پنل مدیریت</span>
           <nav className="flex gap-1 me-auto ms-4">
-            {([["orders", "سفارش‌ها", ShoppingBag], ["products", "محصولات", Package]] as const).map(([k, label, Icon]) => (
+            {([["orders", "سفارش‌ها", ShoppingBag], ["products", "محصولات", Package], ["chatbot", "چت‌بات", Bot]] as const).map(([k, label, Icon]) => (
               <button key={k} onClick={() => setTab(k)} className={`px-4 py-1.5 rounded-sm text-sm font-bold flex items-center gap-2 ${tab === k ? "bg-gold text-bg" : "text-mute hover:text-fg"}`}>
                 <Icon size={15} /> {label}
               </button>
@@ -86,7 +87,7 @@ export default function AdminClient() {
           </button>
         </div>
       </header>
-      <main className="max-w-6xl mx-auto px-4 py-8">{tab === "orders" ? <OrdersPanel /> : <ProductsPanel />}</main>
+      <main className="max-w-6xl mx-auto px-4 py-8">{tab === "orders" ? <OrdersPanel /> : tab === "products" ? <ProductsPanel /> : <ChatbotPanel />}</main>
     </div>
   );
 }

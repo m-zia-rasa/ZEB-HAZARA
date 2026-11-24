@@ -97,3 +97,12 @@ export async function refreshSite() {
     await fetch("/api/revalidate", { method: "POST", headers: { Authorization: `Bearer ${await token()}` } });
   } catch {}
 }
+
+/** Calls one of the site's own admin-only API routes with the admin's token. */
+export async function adminFetch(path: string, body?: unknown): Promise<{ ok: boolean; [k: string]: unknown }> {
+  const go = async (t: string) =>
+    fetch(path, { method: "POST", headers: { Authorization: `Bearer ${t}`, "Content-Type": "application/json" }, body: JSON.stringify(body ?? {}) });
+  let r = await go(await token());
+  if (r.status === 401) r = await go(await token(true));
+  return r.json().catch(() => ({ ok: false, error: `HTTP ${r.status}` }));
+}
