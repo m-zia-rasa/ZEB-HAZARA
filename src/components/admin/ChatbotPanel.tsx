@@ -4,6 +4,8 @@ import React, { useState } from "react";
 import { Bot, Database, FlaskConical, Search } from "lucide-react";
 import { adminFetch } from "@/lib/admin";
 import { inputCls } from "./styles";
+import ChatLogsPanel from "./ChatLogsPanel";
+import KbDocsPanel from "./KbDocsPanel";
 
 interface Hit { id: string; lang: string; title: string; score: number; sim: number }
 
@@ -21,6 +23,7 @@ export default function ChatbotPanel() {
   const [q, setQ] = useState("");
   const [lang, setLang] = useState("");
   const [hits, setHits] = useState<Hit[] | null>(null);
+  const [view, setView] = useState<"tools" | "logs" | "docs">("logs");
 
   async function reindex() {
     setBusy(true);
@@ -52,8 +55,19 @@ export default function ChatbotPanel() {
     setBusy(false);
   }
 
+  const tabs = (
+    <div className="flex gap-2">
+      {([["logs", "گفتگوها"], ["docs", "اسناد"], ["tools", "ایندکس و آزمون"]] as const).map(([k, l]) => (
+        <button key={k} onClick={() => setView(k)} className={`px-4 py-1.5 rounded-full text-sm font-bold border ${view === k ? "bg-gold text-bg border-gold" : "border-line text-mute hover:text-fg"}`}>{l}</button>
+      ))}
+    </div>
+  );
+  if (view === "logs") return <div className="space-y-6">{tabs}<ChatLogsPanel /></div>;
+  if (view === "docs") return <div className="space-y-6">{tabs}<KbDocsPanel /></div>;
+
   return (
     <div className="space-y-8">
+      {tabs}
       <section className="border border-gold/30 rounded-sm p-5 bg-bg2/40">
         <h2 className="font-extrabold mb-1 flex items-center gap-2"><Database size={18} /> ایندکس پایگاه دانش</h2>
         <p className="text-sm text-mute mb-4">اسناد پوشهٔ kb خوانده می‌شود، با Gemini بردار گرفته می‌شود و در دیتابیس ذخیره می‌شود. بعد از هر تغییر در اسناد یک بار اجرا کنید.</p>
