@@ -97,6 +97,8 @@ export interface ChatTexts {
   notHelpful: string;
   thanks: string;
   clear: string;
+  retry: string;
+  stop: string;
   suggestions: string[];
   demoNote: string;
 }
@@ -234,6 +236,8 @@ export const texts: Record<Language, Texts> = {
       notHelpful: "مفید نبود",
       thanks: "سپاس از بازخورد شما",
       clear: "گفتگوی تازه",
+      retry: "تلاش دوباره",
+      stop: "توقف",
       suggestions: ["لباس گلدوزی‌شده را چطور بشویم؟", "سایز مناسب را چطور انتخاب کنم؟", "هزینهٔ ارسال چقدر است؟", "اگر سایز نبود می‌توانم برگردانم؟"],
       demoNote: "دستیار نمونه است و فقط از اسناد نمونهٔ فروشگاه پاسخ می‌دهد.",
     },
@@ -392,6 +396,8 @@ export const texts: Record<Language, Texts> = {
       notHelpful: "ګټور نه و",
       thanks: "ستاسو د نظر مننه",
       clear: "نوې خبرې",
+      retry: "بیا هڅه",
+      stop: "درول",
       suggestions: ["ګلدوزي شوې جامې څنګه وینځم؟", "سمه اندازه څنګه وټاکم؟", "د لېږد لګښت څومره دی؟", "که اندازه سمه نه وه بیرته ورکولی شم؟"],
       demoNote: "مرستندوی نمونه دی او یوازې د پلورنځي له نمونه سندونو ځواب ورکوي.",
     },
@@ -550,6 +556,8 @@ export const texts: Record<Language, Texts> = {
       notHelpful: "Not helpful",
       thanks: "Thanks for your feedback",
       clear: "New chat",
+      retry: "Try again",
+      stop: "Stop",
       suggestions: ["How do I wash embroidered clothes?", "How do I choose my size?", "How much is shipping?", "Can I return an item if the size is wrong?"],
       demoNote: "This is a demo assistant and answers only from the shop's sample documents.",
     },

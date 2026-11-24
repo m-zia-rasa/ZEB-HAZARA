@@ -1,8 +1,8 @@
 "use client";
 
-import { createPortal } from "react-dom";
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { Bot, MessageCircle, RotateCcw, Send, ThumbsDown, ThumbsUp, X } from "lucide-react";
+import { createPortal } from "react-dom";
+import { Bot, MessageCircle, RotateCcw, Send, Square, ThumbsDown, ThumbsUp, X } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { usePerf } from "@/context/PerfContext";
 
@@ -16,6 +16,34 @@ interface Msg {
 }
 
 const SK = "zeb-chat";
+const MAX = 500;
+const FA = "۰۱۲۳۴۵۶۷۸۹";
+const AR = "٠١٢٣٤٥٦٧٨٩";
+const toN = (s: string) => Number(s.replace(/[۰-۹]/g, (d) => String(FA.indexOf(d))).replace(/[٠-٩]/g, (d) => String(AR.indexOf(d))));
+
+/** Citation numbers the model actually used, in order of first appearance. */
+function cited(content: string): number[] {
+  const seen: number[] = [];
+  for (const m of content.matchAll(/\[\s*([0-9۰-۹٠-٩]+)\s*\]/g)) {
+    const n = toN(m[1]);
+    if (n > 0 && !seen.includes(n)) seen.push(n);
+  }
+  return seen;
+}
+
+/** Tiny renderer: **bold**, line breaks and [n] citation chips. Never injects HTML. */
+function Rich({ text }: { text: string }) {
+  return (
+    <>
+      {text.split(/(\*\*[^*\n]+\*\*|\[\s*[0-9۰-۹٠-٩]+\s*\])/g).map((part, i) => {
+        if (/^\*\*[^*]+\*\*$/.test(part)) return <strong key={i} className="font-extrabold text-goldsoft">{part.slice(2, -2)}</strong>;
+        const m = /^\[\s*([0-9۰-۹٠-٩]+)\s*\]$/.exec(part);
+        if (m) return <sup key={i} className="mx-0.5 px-1 rounded-sm bg-gold/15 text-goldsoft text-[10px] font-bold">{toN(m[1])}</sup>;
+        return <React.Fragment key={i}>{part}</React.Fragment>;
+      })}
+    </>
+  );
+}
 
 export default function ChatWidget() {
   const { t, language, dir } = useLanguage();
@@ -26,6 +54,7 @@ export default function ChatWidget() {
   const [busy, setBusy] = useState(false);
   const bodyRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
+  const openerRef = useRef<HTMLButtonElement>(null);
   const abortRef = useRef<AbortController | null>(null);
 
   useEffect(() => {
@@ -44,20 +73,33 @@ export default function ChatWidget() {
   }, [msgs, open]);
   useEffect(() => {
     if (open) inputRef.current?.focus();
+    else if (openerRef.current && document.activeElement === document.body) openerRef.current.focus();
   }, [open]);
   useEffect(() => {
     if (!open) return;
     const k = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", k);
-    return () => window.removeEventListener("keydown", k);
+    // on phones the chat covers the page: stop the page behind it from scrolling
+    const prev = document.body.style.overflow;
+    if (window.matchMedia("(max-width: 639px)").matches) document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", k);
+      document.body.style.overflow = prev;
+    };
   }, [open]);
   useEffect(() => () => abortRef.current?.abort(), []);
+  useEffect(() => {
+    const el = inputRef.current;
+    if (!el) return;
+    el.style.height = "auto";
+    el.style.height = Math.min(el.scrollHeight, 112) + "px";
+  }, [text, open]);
 
   const send = useCallback(
-    async (raw: string) => {
+    async (raw: string, base?: Msg[]) => {
       const q = raw.trim();
       if (!q || busy) return;
-      const history: Msg[] = [...msgs.filter((m) => !m.failed), { role: "user", content: q }];
+      const history: Msg[] = [...(base ?? msgs).filter((m) => !m.failed), { role: "user", content: q }];
       setMsgs([...history, { role: "assistant", content: "" }]);
       setText("");
       setBusy(true);
@@ -88,7 +130,12 @@ export default function ChatWidget() {
             const line = buf.slice(0, i).trim();
             buf = buf.slice(i + 1);
             if (!line) continue;
-            const ev = JSON.parse(line);
+            let ev;
+            try {
+              ev = JSON.parse(line);
+            } catch {
+              continue;
+            }
             if (ev.t === "meta") patch((m) => ({ ...m, sources: ev.sources }));
             else if (ev.t === "delta") patch((m) => ({ ...m, content: m.content + ev.x }));
             else if (ev.t === "error") patch((m) => ({ ...m, failed: true }));
@@ -97,6 +144,7 @@ export default function ChatWidget() {
         }
       } catch (e) {
         if ((e as Error).name !== "AbortError") patch((m) => ({ ...m, content: m.content || "…", failed: true }));
+        else setMsgs((all) => (all[all.length - 1]?.role === "assistant" && !all[all.length - 1].content ? all.slice(0, -1) : all));
       } finally {
         setBusy(false);
       }
@@ -104,11 +152,18 @@ export default function ChatWidget() {
     [busy, language, msgs]
   );
 
-  async function vote(idx: number, value: 1 | -1) {
+  function vote(idx: number, value: 1 | -1) {
     const m = msgs[idx];
     if (!m?.logId || m.vote) return;
     setMsgs((all) => all.map((x, i) => (i === idx ? { ...x, vote: value } : x)));
     fetch("/api/chat/feedback", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: m.logId, value }) }).catch(() => {});
+  }
+
+  function retry() {
+    const lastUser = [...msgs].reverse().findIndex((m) => m.role === "user");
+    if (lastUser < 0) return;
+    const at = msgs.length - 1 - lastUser;
+    send(msgs[at].content, msgs.slice(0, at));
   }
 
   function reset() {
@@ -117,14 +172,15 @@ export default function ChatWidget() {
     setBusy(false);
   }
 
+  if (typeof document === "undefined") return null;
   const last = msgs[msgs.length - 1];
   const waiting = busy && last?.role === "assistant" && !last.content;
 
-  if (typeof document === "undefined") return null;
   return createPortal(
     <div dir={dir}>
       {!open && (
         <button
+          ref={openerRef}
           type="button"
           onClick={() => setOpen(true)}
           aria-label={t.chat.open}
@@ -139,20 +195,23 @@ export default function ChatWidget() {
         <section
           role="dialog"
           aria-label={t.chat.title}
-          className="fixed z-[70] bottom-0 end-0 sm:bottom-4 sm:end-4 w-full sm:w-[390px] h-[85dvh] sm:h-[600px] max-h-[100dvh] flex flex-col bg-bg border border-gold/50 sm:rounded-sm shadow-2xl shadow-black/60 animate-[fadein_.25s_ease]"
+          className="fixed z-[70] bottom-0 end-0 sm:bottom-4 sm:end-4 w-full sm:w-[400px] h-[88dvh] sm:h-[620px] max-h-[100dvh] sm:max-h-[calc(100dvh-2rem)] flex flex-col bg-bg border border-gold/50 sm:rounded-md rounded-t-xl overflow-hidden shadow-2xl shadow-black/60 animate-[fadein_.25s_ease]"
         >
-          <header className="flex items-center gap-3 px-4 py-3 border-b border-gold/30 bg-bg2/70">
-            <span className="w-9 h-9 rounded-full grid place-items-center bg-gold/15 border border-gold/50 text-goldsoft"><Bot size={18} /></span>
+          <header className="flex items-center gap-3 px-4 py-3 border-b border-gold/30 bg-gradient-to-b from-bg2 to-bg2/60">
+            <span className="relative w-9 h-9 rounded-full grid place-items-center bg-gold/15 border border-gold/50 text-goldsoft">
+              <Bot size={18} />
+              <span className="absolute -bottom-0.5 -end-0.5 w-2.5 h-2.5 rounded-full bg-turq border-2 border-bg" aria-hidden="true" />
+            </span>
             <div className="min-w-0 flex-1">
               <h2 className="font-extrabold text-sm leading-tight gold-text w-fit">{t.chat.title}</h2>
               <p className="text-[11px] text-mute truncate">{t.chat.subtitle}</p>
             </div>
-            <button type="button" onClick={reset} aria-label={t.chat.clear} title={t.chat.clear} className="w-8 h-8 grid place-items-center rounded-full text-mute hover:text-fg"><RotateCcw size={15} /></button>
-            <button type="button" onClick={() => setOpen(false)} aria-label={t.chat.close} className="w-8 h-8 grid place-items-center rounded-full text-mute hover:text-fg"><X size={17} /></button>
+            <button type="button" onClick={reset} aria-label={t.chat.clear} title={t.chat.clear} className="w-8 h-8 grid place-items-center rounded-full text-mute hover:text-fg hover:bg-fg/5"><RotateCcw size={15} /></button>
+            <button type="button" onClick={() => setOpen(false)} aria-label={t.chat.close} className="w-8 h-8 grid place-items-center rounded-full text-mute hover:text-fg hover:bg-fg/5"><X size={17} /></button>
           </header>
 
-          <div ref={bodyRef} dir="ltr" className="flex-1 overflow-y-auto px-4 py-4 space-y-4" aria-live="polite">
-            <div dir={dir} className="mr-auto max-w-[88%] rounded-sm border border-line bg-bg2/60 px-3.5 py-2.5 text-sm leading-7">{t.chat.hello}</div>
+          <div ref={bodyRef} dir="ltr" className="flex-1 overflow-y-auto overscroll-contain px-4 py-4 space-y-4" aria-live="polite">
+            <div dir={dir} className="mr-auto max-w-[88%] rounded-lg rounded-es-sm border border-line bg-bg2/60 px-3.5 py-2.5 text-sm leading-7">{t.chat.hello}</div>
             {msgs.length === 0 && (
               <div dir={dir} className="flex flex-wrap gap-2">
                 {t.chat.suggestions.map((s) => (
@@ -160,22 +219,31 @@ export default function ChatWidget() {
                 ))}
               </div>
             )}
-            {msgs.map((m, i) =>
-              m.role === "user" ? (
-                <div key={i} className="flex justify-end">
-                  <div className="max-w-[88%] rounded-sm bg-gold text-bg px-3.5 py-2.5 text-sm leading-7 whitespace-pre-wrap" dir="auto">{m.content}</div>
-                </div>
-              ) : (
-                <div key={i} className="mr-auto max-w-[92%]" dir={dir}>
-                  <div className={`rounded-sm border px-3.5 py-2.5 text-sm leading-7 whitespace-pre-wrap ${m.failed ? "border-crimson/60 bg-crimson/10" : "border-line bg-bg2/60"}`} dir="auto">
-                    {m.content || (i === msgs.length - 1 && waiting ? <Dots lite={lite} /> : null)}
+            {msgs.map((m, i) => {
+              if (m.role === "user")
+                return (
+                  <div key={i} className="flex justify-end">
+                    <div className="max-w-[88%] rounded-lg rounded-ee-sm bg-gold text-bg px-3.5 py-2.5 text-sm leading-7 whitespace-pre-wrap break-words" dir="auto">{m.content}</div>
                   </div>
-                  {!!m.sources?.length && m.content && (
-                    <p className="mt-1.5 text-[11px] text-mute leading-5">
-                      {t.chat.sources}: {m.sources.map((s, k) => <span key={s.id} className="me-2 whitespace-nowrap">[{k + 1}] {s.title}</span>)}
-                    </p>
+                );
+              const used = m.sources ? cited(m.content).filter((n) => n <= m.sources!.length) : [];
+              return (
+                <div key={i} className="mr-auto max-w-[92%]" dir={dir}>
+                  <div className={`rounded-lg rounded-es-sm border px-3.5 py-2.5 text-sm leading-7 whitespace-pre-wrap break-words ${m.failed ? "border-crimson/60 bg-crimson/10" : "border-line bg-bg2/60"}`} dir="auto">
+                    {m.content ? <Rich text={m.content} /> : i === msgs.length - 1 && waiting ? <Dots lite={lite} /> : null}
+                  </div>
+                  {m.failed && !busy && i === msgs.length - 1 && (
+                    <button type="button" onClick={retry} className="mt-1.5 text-[11px] font-bold text-goldsoft hover:underline flex items-center gap-1"><RotateCcw size={12} /> {t.chat.retry}</button>
                   )}
-                  {m.logId && !busy && (
+                  {!m.failed && used.length > 0 && m.content && (
+                    <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[11px] text-mute">
+                      <span>{t.chat.sources}:</span>
+                      {used.map((n) => (
+                        <span key={n} className="px-2 py-0.5 rounded-full border border-line bg-bg2/60"><sup className="text-goldsoft font-bold me-1">{n}</sup>{m.sources![n - 1].title}</span>
+                      ))}
+                    </div>
+                  )}
+                  {m.logId && !busy && !m.failed && (
                     <div className="mt-1.5 flex items-center gap-2 text-[11px] text-mute">
                       {m.vote ? (
                         <span>{t.chat.thanks}</span>
@@ -188,8 +256,8 @@ export default function ChatWidget() {
                     </div>
                   )}
                 </div>
-              )
-            )}
+              );
+            })}
           </div>
 
           <form
@@ -205,23 +273,30 @@ export default function ChatWidget() {
                 value={text}
                 onChange={(e) => setText(e.target.value)}
                 onKeyDown={(e) => {
-                  if (e.key === "Enter" && !e.shiftKey) {
+                  if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
                     e.preventDefault();
                     send(text);
                   }
                 }}
                 rows={1}
-                maxLength={500}
+                maxLength={MAX}
                 dir="auto"
                 placeholder={t.chat.placeholder}
                 aria-label={t.chat.placeholder}
-                className="flex-1 resize-none max-h-28 bg-bg border border-line focus:border-gold outline-none rounded-sm px-3 py-2.5 text-sm text-fg placeholder:text-mute/60"
+                className="flex-1 resize-none bg-bg border border-line focus:border-gold outline-none rounded-md px-3 py-2.5 text-sm text-fg placeholder:text-mute/60"
               />
-              <button type="submit" disabled={busy || !text.trim()} aria-label={t.chat.send} className="w-11 h-11 shrink-0 grid place-items-center rounded-sm bg-gold text-bg disabled:opacity-40 transition-opacity">
-                <Send size={17} className="rtl:-scale-x-100" />
-              </button>
+              {busy ? (
+                <button type="button" onClick={() => abortRef.current?.abort()} aria-label={t.chat.stop} title={t.chat.stop} className="w-11 h-11 shrink-0 grid place-items-center rounded-md border border-gold/60 text-goldsoft"><Square size={15} fill="currentColor" /></button>
+              ) : (
+                <button type="submit" disabled={!text.trim()} aria-label={t.chat.send} title={t.chat.send} className="w-11 h-11 shrink-0 grid place-items-center rounded-md bg-gold text-bg disabled:opacity-40 transition-opacity">
+                  <Send size={17} className="rtl:-scale-x-100" />
+                </button>
+              )}
             </div>
-            <p className="mt-2 text-[10px] text-mute/80 leading-4">{t.chat.demoNote}</p>
+            <div className="mt-2 flex items-start justify-between gap-3 text-[10px] text-mute/80 leading-4">
+              <p>{t.chat.demoNote}</p>
+              {text.length > MAX - 100 && <span className="shrink-0" dir="ltr">{text.length}/{MAX}</span>}
+            </div>
           </form>
         </section>
       )}

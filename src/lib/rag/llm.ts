@@ -44,7 +44,7 @@ async function* gemini(system: string, turns: Turn[], signal: AbortSignal): Asyn
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: system }] },
         contents: turns.map((t) => ({ role: t.role === "user" ? "user" : "model", parts: [{ text: t.content }] })),
-        generationConfig: { temperature: 0.3, maxOutputTokens: 1000 },
+        generationConfig: { temperature: 0.3, maxOutputTokens: 3000 },
       }),
     });
     if (!res.ok || !res.body) {
@@ -78,7 +78,7 @@ async function* groq(system: string, turns: Turn[], signal: AbortSignal): AsyncG
       model: GROQ_MODEL,
       stream: true,
       temperature: 0.3,
-      max_tokens: 700,
+      max_tokens: 900,
       messages: [{ role: "system", content: system }, ...turns],
     }),
   });
