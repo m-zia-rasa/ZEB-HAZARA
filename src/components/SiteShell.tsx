@@ -3,6 +3,7 @@ import Header from "./Header";
 import Footer from "./Footer";
 import ScrollProgress from "./ScrollProgress";
 import GoldDust from "./GoldDust";
+import ChatLoader from "./ChatLoader";
 
 export default function SiteShell({ children }: { children: React.ReactNode }) {
   return (
@@ -12,6 +13,7 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
       <Header />
       <main>{children}</main>
       <Footer />
+      <ChatLoader />
     </div>
   );
 }

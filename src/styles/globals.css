@@ -85,3 +85,8 @@ body {
   from { opacity: 0; }
   to { opacity: 1; }
 }
+
+@keyframes chatpulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(var(--gold) / 0.45); }
+  50% { box-shadow: 0 0 0 12px rgb(var(--gold) / 0); }
+}

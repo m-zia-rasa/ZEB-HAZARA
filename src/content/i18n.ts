@@ -28,6 +28,7 @@ export interface Texts {
   shop: ShopTexts;
   room: RoomTexts;
   models: ModelsTexts;
+  chat: ChatTexts;
   cart: CartTexts;
   story: StoryTexts;
   perf: { lite: string; full: string; hint: string };
@@ -81,6 +82,23 @@ export interface CartTexts {
   back: string;
   noOrder: string;
   soldOut: string;
+}
+
+export interface ChatTexts {
+  open: string;
+  close: string;
+  title: string;
+  subtitle: string;
+  hello: string;
+  placeholder: string;
+  send: string;
+  sources: string;
+  helpful: string;
+  notHelpful: string;
+  thanks: string;
+  clear: string;
+  suggestions: string[];
+  demoNote: string;
 }
 
 export interface ModelsTexts {
@@ -202,6 +220,22 @@ export const texts: Record<Language, Texts> = {
       related: "محصولات مشابه",
       featuredTitle: "پیشنهاد ما",
       viewAll: "دیدن همهٔ محصولات",
+    },
+    chat: {
+      open: "گفتگو با دستیار",
+      close: "بستن",
+      title: "دستیار زیب هزارگی",
+      subtitle: "پاسخ از روی اسناد فروشگاه",
+      hello: "سلام! دربارهٔ محصولات، سایز، نگهداری لباس، سفارش و ارسال بپرسید.",
+      placeholder: "پرسش خود را بنویسید…",
+      send: "ارسال",
+      sources: "منابع",
+      helpful: "مفید بود",
+      notHelpful: "مفید نبود",
+      thanks: "سپاس از بازخورد شما",
+      clear: "گفتگوی تازه",
+      suggestions: ["لباس گلدوزی‌شده را چطور بشویم؟", "سایز مناسب را چطور انتخاب کنم؟", "هزینهٔ ارسال چقدر است؟", "اگر سایز نبود می‌توانم برگردانم؟"],
+      demoNote: "دستیار نمونه است و فقط از اسناد نمونهٔ فروشگاه پاسخ می‌دهد.",
     },
     models: {
       nav: "مدل‌ها",
@@ -345,6 +379,22 @@ export const texts: Record<Language, Texts> = {
       featuredTitle: "زموږ وړاندیز",
       viewAll: "ټول محصولات وګورئ",
     },
+    chat: {
+      open: "له مرستندوی سره خبرې",
+      close: "تړل",
+      title: "د زیب هزارګي مرستندوی",
+      subtitle: "د پلورنځي له سندونو ځواب",
+      hello: "سلام! د محصولاتو، اندازې، د جامو ساتنې، فرمایش او لېږد په اړه وپوښتئ.",
+      placeholder: "خپله پوښتنه ولیکئ…",
+      send: "لېږل",
+      sources: "سرچینې",
+      helpful: "ګټور و",
+      notHelpful: "ګټور نه و",
+      thanks: "ستاسو د نظر مننه",
+      clear: "نوې خبرې",
+      suggestions: ["ګلدوزي شوې جامې څنګه وینځم؟", "سمه اندازه څنګه وټاکم؟", "د لېږد لګښت څومره دی؟", "که اندازه سمه نه وه بیرته ورکولی شم؟"],
+      demoNote: "مرستندوی نمونه دی او یوازې د پلورنځي له نمونه سندونو ځواب ورکوي.",
+    },
     models: {
       nav: "ماډلونه",
       title: "د ماډلونو ګالري",
@@ -486,6 +536,22 @@ export const texts: Record<Language, Texts> = {
       related: "You may also like",
       featuredTitle: "Our picks",
       viewAll: "View all products",
+    },
+    chat: {
+      open: "Chat with the assistant",
+      close: "Close",
+      title: "Zeb Hazaragi assistant",
+      subtitle: "Answers from the shop's documents",
+      hello: "Hello! Ask about products, sizes, clothing care, orders and shipping.",
+      placeholder: "Type your question…",
+      send: "Send",
+      sources: "Sources",
+      helpful: "Helpful",
+      notHelpful: "Not helpful",
+      thanks: "Thanks for your feedback",
+      clear: "New chat",
+      suggestions: ["How do I wash embroidered clothes?", "How do I choose my size?", "How much is shipping?", "Can I return an item if the size is wrong?"],
+      demoNote: "This is a demo assistant and answers only from the shop's sample documents.",
     },
     models: {
       nav: "Models",
