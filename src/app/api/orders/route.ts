@@ -1,4 +1,5 @@
-import { NextResponse } from "next/server";
+import { NextResponse, after } from "next/server";
+import { sendOrderWebhook } from "@/lib/automation";
 import { getProducts } from "@/lib/products";
 
 export const dynamic = "force-dynamic";
@@ -136,6 +137,23 @@ export async function POST(req: Request) {
       });
       if (!r2.ok)
         return NextResponse.json({ error: "server" }, { status: 502 });
+      // Tell the separate AI-Automation service about the new order. This runs after the
+      // answer is sent, never throws, and never changes what the customer gets back.
+      try {
+        after(() =>
+          sendOrderWebhook({
+            code: orderCode,
+            total,
+            city,
+            language,
+            name,
+            phone,
+            items,
+          }),
+        );
+      } catch {
+        // ignore: the order is already saved
+      }
       return NextResponse.json({ code: orderCode, total, saved: true });
     }
   } catch {
