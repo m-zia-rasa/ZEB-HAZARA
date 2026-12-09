@@ -22,7 +22,7 @@ export default function ProductCard({ p, index = 0 }: { p: Product; index?: numb
     >
       <Link
         href={`/shop/${p.slug}`}
-        className="group block rounded-sm overflow-hidden border border-gold/25 bg-card hover:border-gold/70 transition-colors"
+        className="group block rounded-sm overflow-hidden border border-gold/25 bg-card hover:border-gold/70 card-glow"
       >
         <div className="relative aspect-[4/5] overflow-hidden bg-gradient-to-b from-bg2 to-bg">
           <div aria-hidden="true" className="absolute inset-0 flex items-center justify-center opacity-25 group-hover:opacity-45 transition-opacity duration-700 group-hover:rotate-12 group-hover:scale-110 transition-transform">
@@ -47,7 +47,7 @@ export default function ProductCard({ p, index = 0 }: { p: Product; index?: numb
         <div className="p-4">
           <h3 className="font-bold text-fg leading-snug mb-1.5 group-hover:text-gold transition-colors">{pName(p, language)}</h3>
           <div className="flex items-center justify-between gap-3">
-            <span className="text-goldsoft font-extrabold">
+            <span className="text-goldsoft font-extrabold tabular-nums">
               {formatPrice(p.price_afn, language)} <span className="text-xs font-semibold text-mute">{t.shop.currency}</span>
             </span>
             <span className="flex -space-x-1 rtl:space-x-reverse" aria-hidden="true">
