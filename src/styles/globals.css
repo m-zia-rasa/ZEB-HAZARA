@@ -90,3 +90,39 @@ body {
   0%, 100% { box-shadow: 0 0 0 0 rgb(var(--gold) / 0.45); }
   50% { box-shadow: 0 0 0 12px rgb(var(--gold) / 0); }
 }
+
+/* ===== Polish (step 1) - additive only: nothing above this line was changed ===== */
+html {
+  scroll-padding-top: 5rem; /* anchors don't hide under the sticky header */
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--gold) / 0.55) rgb(var(--bg));
+}
+body {
+  text-rendering: optimizeLegibility;
+  -webkit-tap-highlight-color: transparent;
+}
+h1, h2, h3 { text-wrap: balance; } /* cleaner line breaks in headings */
+p { text-wrap: pretty; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: rgb(var(--bg)); }
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--gold) / 0.45);
+  border-radius: 999px;
+  border: 2px solid rgb(var(--bg));
+}
+::-webkit-scrollbar-thumb:hover { background: rgb(var(--gold) / 0.7); }
+
+/* Soft gold glow on product cards (no movement, colors unchanged) */
+.card-glow {
+  transition: border-color 0.3s ease, box-shadow 0.4s ease;
+}
+.card-glow:hover,
+.card-glow:focus-visible {
+  box-shadow: 0 14px 34px -18px rgb(var(--gold) / 0.55);
+}
+@media (hover: none) {
+  .card-glow:hover { box-shadow: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card-glow { transition: none; }
+}
